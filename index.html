@@ -3,462 +3,606 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ivan Riquelme · Desarrollador Full Stack</title>
+    <meta name="description"
+        content="Portfolio y CV de Ivan Riquelme, desarrollador full stack en Corrientes, Argentina. Sistemas web de gestión con PHP, Laravel y SQL Server.">
+    <meta name="theme-color" content="#1e181f">
+    <meta property="og:title" content="Ivan Riquelme · Desarrollador Full Stack">
+    <meta property="og:description" content="Sistemas web de gestión con PHP, Laravel y SQL Server.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://ivanlp96.github.io/img/ivan.jpg">
+
+    <!-- Aplica el tema guardado antes de pintar, para que no parpadee -->
+    <script>
+        (function () {
+            var guardado = null;
+            try { guardado = localStorage.getItem('theme'); } catch (e) { }
+            if (guardado === 'ligth') guardado = 'light';
+            var tema = guardado || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', tema);
+            document.documentElement.classList.add('js');
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;500;700&family=Work+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css"
         integrity="sha512-MV7K8+y+gLIBoVD59lQIYicR65iaqukzvf/nwasF0nqhPay5w/9lJmVM2hMDcnK1OnMGCdVK+iQrJ7lzPJQd1w=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
     <link rel="stylesheet" href="css/estilos.css">
-    <link rel="stylesheet" href="css/bootstrap.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab&family=Work+Sans:wght@300;400;600;800&display=swap"
-        rel="stylesheet" />
-
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css"
-        integrity="sha512-MV7K8+y+gLIBoVD59lQIYicR65iaqukzvf/nwasF0nqhPay5w/9lJmVM2hMDcnK1OnMGCdVK+iQrJ7lzPJQd1w=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-
-    <title>CV</title>
 </head>
 
 <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <div class="progreso-scroll" aria-hidden="true"><span id="progresoScroll"></span></div>
+
     <!-- Menu encabezado -->
-    <div class="contenedor-header">
+    <div class="contenedor-header" id="cabecera">
         <header>
             <div class="logo">
-                <a href="" style="text-decoration: none;">Ivan</a>
-                <!--lo agregue aca por que no me lo toma en el css -->
+                <a href="#inicio">Ivan</a>
             </div>
-            <button id="slider" class="slider">
-                <span><i class="fa-solid fa-sun"></i></span>
-                <span><i class="fa-solid fa-moon"></i></span>
+
+            <button id="tema" class="slider" type="button" aria-label="Cambiar entre tema claro y oscuro">
+                <span><i class="fa-solid fa-sun" aria-hidden="true"></i></span>
+                <span><i class="fa-solid fa-moon" aria-hidden="true"></i></span>
             </button>
-            <nav id="nav" class="">
+
+            <nav id="nav" aria-label="Secciones">
                 <ul>
-                    <li><a href="#inicio" onclick="seleccionar()">Inicio</a></li>
-                    <li><a href="#sobreMi" onclick="seleccionar()"">Sobre mi</a></li>
-                    <li><a href=" #habilidades" onclick="seleccionar()">Habilidades</a></li>
-                    <li><a href="#curriculum" onclick="seleccionar()">Curriculun</a></li>
-                    <li><a href="#contacto" onclick="seleccionar()">Contacto</a></li>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#sobreMi">Sobre mí</a></li>
+                    <li><a href="#habilidades">Habilidades</a></li>
+                    <li><a href="#proyectos">Trabajos</a></li>
+                    <li><a href="#curriculum">Currículum</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
                 </ul>
             </nav>
-            <div class="nav-responsive" onclick="mostrarOcultarMenu()">
-                <i class="fa-solid fa-bars"></i>
-            </div>
+
+            <a class="boton boton--chico" href="cv/CV_Rodolfo_Ivan_Riquelme.pdf"
+                download="CV_Rodolfo_Ivan_Riquelme.pdf" data-descarga>
+                <i class="fa-solid fa-download" aria-hidden="true"></i>
+                <span>CV</span>
+            </a>
+
+            <button class="nav-responsive" id="hamburguesa" type="button" aria-label="Abrir menú"
+                aria-expanded="false" aria-controls="nav">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
         </header>
     </div>
-    <!-- seccion inicio -->
-    <section id="inicio" class="inicio">
-        <div class="contenido-banner">
-            <div class="contenedor-img">
-                <img src="img/yo.jpg" alt="mi foto">
-            </div>
-            <h1>Ivan Riquelme</h1>
-            <h2>Desarrollador de Software</h2>
-            <div class="redes">
-                <a href="https://wa.me/5493794263274" target="_blank">
-                    <i class="fa-brands fa-whatsapp"></i>
-                </a>
-                <a href="https://www.linkedin.com/in/ivan-riquelme-9674a9264/"><i class="fa-brands fa-linkedin"></i></a>
-                <a href="https://github.com/Ivanlp96"><i class="fa-brands fa-github"></i></a>
-            </div>
-        </div>
-    </section>
-    <!-- seccion sobre mi -->
-    <section id="sobreMi" class="sobreMi">
-        <div class="contenido-seccion">
-            <h2>Sobre Mi</h2>
-            <p><span>Hola, soy Ivan.</span> Actualmente me encuentro en mi cuarto año de estudio en la carrera
-                Licenciatura en Sistemas de Información, en la facultad de Ciencias Exactas de la UNNE.
-                Estoy arrancando con mis primeros proyectos personales y me encuentro trabajando como desarrollador hace
-                1 año y medio..</p>
-            <div class="fila">
-                <!-- datos personales -->
-                <div class="columna">
-                    <h3>Datos Personales</h3>
-                    <ul>
-                        <li>
-                            <strong>Cumpleaños</strong>
-                            26-05-1996
-                        </li>
-                        <li>
-                            <strong>Telefono</strong>
-                            3794092923
-                        </li>
-                        <li>
-                            <strong>Email</strong>
-                            xfxivan@gmail.com
-                        </li>
-                        <li>
-                            <strong>Github</strong>
-                            https://github.com/Ivanlp96
-                        </li>
-                    </ul>
+
+    <main id="contenido">
+
+        <!-- seccion inicio -->
+        <section id="inicio" class="inicio">
+            <div class="contenido-banner" id="tarjeta">
+                <div class="contenedor-img entrada" style="--i:0">
+                    <img src="img/ivan.jpg" alt="Foto de Ivan Riquelme" width="710" height="887">
                 </div>
-                <!-- Intereces -->
-                <div class="columna">
-                    <h3>Intereces</h3>
-                    <div class="contenedor-intereces">
-                        <div class="intereces">
-                            <i class="fa-solid fa-gamepad"></i>
-                            <span>Juegos</span>
-                        </div>
-                        <div class="intereces">
-                            <i class="fa-solid fa-headphones"></i>
-                            <span>Musica</span>
-                        </div>
-                        <div class="intereces">
-                            <i class="fa-solid fa-book"></i>
-                            <span>Libros</span>
-                        </div>
-                        <div class="intereces">
-                            <i class="fa-solid fa-dumbbell"></i>
-                            <span>Gym</span>
-                        </div>
-                    </div>
+                <h1 class="entrada" style="--i:1">Ivan Riquelme</h1>
+                <h2 class="entrada" style="--i:2">Desarrollador Full Stack</h2>
+                <p class="inicio__tipeo entrada" style="--i:3">
+                    <span class="tipeo" aria-hidden="true"><span id="tipeo">Laravel</span></span>
+                    <span class="solo-lectores">Laravel, PHP, SQL Server, agentes de IA, Livewire, Vue y Docker</span>
+                </p>
+                <div class="inicio__botones entrada" style="--i:4">
+                    <a class="boton" href="cv/CV_Rodolfo_Ivan_Riquelme.pdf" download="CV_Rodolfo_Ivan_Riquelme.pdf"
+                        data-descarga>
+                        <i class="fa-solid fa-download" aria-hidden="true"></i>
+                        <span>Descargar CV</span>
+                    </a>
+                </div>
+                <div class="redes entrada" style="--i:5">
+                    <a href="https://wa.me/5493794263274" target="_blank" rel="noopener" aria-label="WhatsApp">
+                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/ivan-riquelme-9674a9264/" target="_blank" rel="noopener"
+                        aria-label="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
+                    <a href="https://github.com/Ivanlp96" target="_blank" rel="noopener" aria-label="GitHub"><i
+                            class="fa-brands fa-github" aria-hidden="true"></i></a>
+                    <a href="mailto:xfxivan@gmail.com" aria-label="Correo"><i class="fa-solid fa-envelope"
+                            aria-hidden="true"></i></a>
                 </div>
             </div>
+            <a class="bajar" href="#sobreMi" aria-label="Bajar a Sobre mí">
+                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </a>
+        </section>
 
-        </div>
-    </section>
+        <!-- seccion sobre mi -->
+        <section id="sobreMi" class="sobreMi">
+            <div class="contenido-seccion">
+                <h2 class="titulo aparecer">Sobre mí</h2>
+                <p class="aparecer">
+                    <span>Hola, soy Ivan.</span> Hago sistemas web de gestión con PHP, Laravel y SQL Server, y les
+                    sumo asistentes con inteligencia artificial y agentes. Trabajo como desarrollador full stack
+                    desde fines de 2023 y estudio la Licenciatura en Sistemas de Información en la UNNE.
+                </p>
 
-    <!-- Habilidades -->
-    <section id="habilidades" class="habilidades">
-        <div class="contenido-seccion">
-            <h2>Habilidades</h2>
-          <div class="fila" style="display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; text-align: center;">
-  <!-- Técnicas -->
-  <div class="col">
-    <h3>Habilidades técnicas</h3>
-    <div class="habilidades">
-      <span>JavaScript</span>
-      <div class="habilidad-rating" style="font-size: 1.5rem; margin: 0.5rem 0;">
-        <i class="fa-solid fa-star text-warning"></i>
-        <i class="fa-solid fa-star text-warning"></i>
-        <i class="fa-regular fa-star text-warning"></i>
-        <i class="fa-regular fa-star text-warning"></i>
-        <i class="fa-regular fa-star text-warning"></i>
-      </div>
-    </div>
-    <div class="habilidades">
-      <span>HTML & CSS</span>
-      <div class="habilidad-rating" style="font-size: 1.5rem; margin: 0.5rem 0;">
-        <i class="fa-solid fa-star text-warning"></i>
-        <i class="fa-solid fa-star text-warning"></i>
-        <i class="fa-solid fa-star text-warning"></i>
-        <i class="fa-regular fa-star text-warning"></i>
-        <i class="fa-regular fa-star text-warning"></i>
-      </div>
-    </div>
-    <div class="habilidades">
-      <span>PHP</span>
-      <div class="habilidad-rating" style="font-size: 1.5rem; margin: 0.5rem 0;">
-        <i class="fa-solid fa-star text-warning"></i>
-        <i class="fa-solid fa-star text-warning"></i>
-        <i class="fa-solid fa-star text-warning"></i>
-        <i class="fa-solid fa-star text-warning"></i>
-        <i class="fa-regular fa-star text-warning"></i>
-      </div>
-    </div>
-    <div class="habilidades">
-      <span>Python</span>
-      <div class="habilidad-rating" style="font-size: 1.5rem; margin: 0.5rem 0;">
-        <i class="fa-solid fa-star text-warning"></i>
-        <i class="fa-solid fa-star text-warning"></i>
-        <i class="fa-regular fa-star text-warning"></i>
-        <i class="fa-regular fa-star text-warning"></i>
-        <i class="fa-regular fa-star text-warning"></i>
-      </div>
-    </div>
-    <div class="habilidades">
-      <span>C++</span>
-      <div class="habilidad-rating" style="font-size: 1.5rem; margin: 0.5rem 0;">
-        <i class="fa-solid fa-star text-warning"></i>
-        <i class="fa-solid fa-star text-warning"></i>
-        <i class="fa-regular fa-star text-warning"></i>
-        <i class="fa-regular fa-star text-warning"></i>
-        <i class="fa-regular fa-star text-warning"></i>
-      </div>
-    </div>
-    <div class="habilidades">
-      <span>SQL</span>
-      <div class="habilidad-rating" style="font-size: 1.5rem; margin: 0.5rem 0;">
-        <i class="fa-solid fa-star text-warning"></i>
-        <i class="fa-solid fa-star text-warning"></i>
-        <i class="fa-solid fa-star text-warning"></i>
-        <i class="fa-solid fa-star text-warning"></i>
-        <i class="fa-regular fa-star text-warning"></i>
-      </div>
-    </div>
-  </div>
-  <!-- Profesionales -->
-  <div class="col">
-    <h3>Habilidades profesionales</h3>
-    <div class="habilidades">
-      <span>Comunicación</span>
-      <div class="habilidad-rating" style="font-size: 1.5rem; margin: 0.5rem 0;">
-        <i class="fa-solid fa-star text-warning"></i>
-        <i class="fa-solid fa-star text-warning"></i>
-        <i class="fa-solid fa-star text-warning"></i>
-        <i class="fa-solid fa-star text-warning"></i>
-        <i class="fa-solid fa-star text-warning"></i>
-      </div>
-    </div>
-    <div class="habilidades">
-      <span>Trabajo en equipo</span>
-      <div class="habilidad-rating" style="font-size: 1.5rem; margin: 0.5rem 0;">
-        <i class="fa-solid fa-star text-warning"></i>
-        <i class="fa-solid fa-star text-warning"></i>
-        <i class="fa-solid fa-star text-warning"></i>
-        <i class="fa-solid fa-star text-warning"></i>
-        <i class="fa-solid fa-star text-warning"></i>
-      </div>
-    </div>
-    <div class="habilidades">
-      <span>Creatividad</span>
-      <div class="habilidad-rating" style="font-size: 1.5rem; margin: 0.5rem 0;">
-        <i class="fa-solid fa-star text-warning"></i>
-        <i class="fa-solid fa-star text-warning"></i>
-        <i class="fa-solid fa-star text-warning"></i>
-        <i class="fa-solid fa-star text-warning"></i>
-       <i class="fa-solid fa-star text-warning"></i>
-      </div>
-    </div>
-    <div class="habilidades">
-      <span>Dedicación</span>
-      <div class="habilidad-rating" style="font-size: 1.5rem; margin: 0.5rem 0;">
-        <i class="fa-solid fa-star text-warning"></i>
-        <i class="fa-solid fa-star text-warning"></i>
-        <i class="fa-solid fa-star text-warning"></i>
-        <i class="fa-solid fa-star text-warning"></i>
-        <i class="fa-solid fa-star text-warning"></i>
-      </div>
-    </div>
-  </div>
-</div>
-            <h2>Herramientas que utilizo</h2>
-            <br>
-             <div class="container-buttons" style="text-align: center; font-size: 2rem;">
-            <a title="HTML5" style="margin: 0 0.5rem; color: #e44d26;"><i class="fab fa-html5"></i></a>
-            <a title="PHP" style="margin: 0 0.5rem; color: #6e7dbb;"><i class="fab fa-php"></i></a>
-            <a title="CSS3" style="margin: 0 0.5rem; color: #264de4;"><i class="fab fa-css3-alt"></i></a>
-            <a title="Bootstrap" style="margin: 0 0.5rem; color: #563d7c;"><i class="fab fa-bootstrap"></i></a>
-            <a title="JavaScript" style="margin: 0 0.5rem; color: #f7df1e;"><i class="fab fa-js"></i></a>
-            <a title="Laravel" style="margin: 0 0.5rem; color: #f55247;"><i class="fab fa-laravel"></i></a>
-            <a title="SQL" style="margin: 0 0.5rem; color: #00758f;"><i class="fas fa-database"></i></a>
-            <a title="Livewire 3" style="margin: 0 0.5rem; color: #9b59b6;"><i class="fas fa-bolt"></i></a>
-        </div>
-        </div>
-    </section>
+                <div class="cifras">
+                    <div class="cifra aparecer">
+                        <strong data-contar="3">3</strong>
+                        <span>años de experiencia</span>
+                    </div>
+                    <div class="cifra aparecer" style="--d:.1s">
+                        <strong data-contar="12">12</strong>
+                        <span>sistemas en los que trabajé</span>
+                    </div>
+                    <div class="cifra aparecer" style="--d:.2s">
+                        <strong data-contar="2800" data-sufijo="+">2.800+</strong>
+                        <span>commits</span>
+                    </div>
+                </div>
 
-    <!-- seccion curriculun -->
-    <section id="curriculum" class="curriculum">
-        <div class="contenido-seccion">
-            <h2>Educación</h2>
-            <div class="fila">
-                <div class="col izquierda">
-
-                    <div class="item izq">
-                        <h4>Desarrollo Web (orientado a comercio electrónico 1)</h4>
-                        <span class="casa">Universidad Nacional del Nordeste</span>
-                        <span class="fecha"></span>
-                        <p> Introducción a conceptos de desarrollo Web Front-end.
-                            Introducción a base de datos.
-                            Introducción a conceptos de desarrollo Back-end, php y diseño MVC.
-                        </p>
-                        <div class="conectori">
-                            <div class="circuloi"></div>
+                <div class="fila">
+                    <!-- datos personales -->
+                    <div class="columna aparecer">
+                        <h3>Datos personales</h3>
+                        <ul>
+                            <li><strong>Ubicación</strong>Corrientes, Argentina</li>
+                            <li><strong>Teléfono</strong><a href="tel:+543794263274">379 426-3274</a></li>
+                            <li><strong>Email</strong><a href="mailto:xfxivan@gmail.com">xfxivan@gmail.com</a></li>
+                            <li><strong>GitHub</strong><a href="https://github.com/Ivanlp96" target="_blank"
+                                    rel="noopener">github.com/Ivanlp96</a></li>
+                        </ul>
+                    </div>
+                    <!-- Intereses -->
+                    <div class="columna aparecer" style="--d:.1s">
+                        <h3>Intereses</h3>
+                        <div class="contenedor-intereses">
+                            <div class="intereses">
+                                <i class="fa-solid fa-gamepad" aria-hidden="true"></i>
+                                <span>Juegos</span>
+                            </div>
+                            <div class="intereses">
+                                <i class="fa-solid fa-headphones" aria-hidden="true"></i>
+                                <span>Música</span>
+                            </div>
+                            <div class="intereses">
+                                <i class="fa-solid fa-book" aria-hidden="true"></i>
+                                <span>Libros</span>
+                            </div>
+                            <div class="intereses">
+                                <i class="fa-solid fa-dumbbell" aria-hidden="true"></i>
+                                <span>Gym</span>
+                            </div>
                         </div>
                     </div>
-                    <div class="item izq">
-                        <h4>Base de Datos</h4>
-                        <span class="casa">Universidad Nacional del Nordeste</span>
-                        <span class="fecha"></span>
-                        <p> Modelado Relacional y normalización
-                            Bases de Datos Relacionales
-                            <br>
-                            Desarrollo de Bases de Datos
-                        </p>
-                        <div class="conectori">
-                            <div class="circuloi"></div>
-                        </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Habilidades -->
+        <section id="habilidades" class="habilidades">
+            <div class="contenido-seccion">
+                <h2 class="titulo aparecer">Habilidades</h2>
+
+                <div class="fila">
+                    <!-- Técnicas -->
+                    <div class="col col--ancha aparecer">
+                        <h3>Habilidades técnicas</h3>
+                        <ul class="lista-hab">
+                            <li class="habilidad"><i class="habilidad__logo devicon-php-plain" style="--c:#8892be" aria-hidden="true"></i><span>PHP</span><div class="estrellas" data-nivel="5"></div></li>
+                            <li class="habilidad"><i class="habilidad__logo devicon-laravel-original" style="--c:#ff2d20" aria-hidden="true"></i><span>Laravel</span><div class="estrellas" data-nivel="5"></div></li>
+                            <li class="habilidad"><i class="habilidad__logo devicon-microsoftsqlserver-plain" style="--c:#e8554a" aria-hidden="true"></i><span>SQL Server</span><div class="estrellas" data-nivel="5"></div></li>
+                            <li class="habilidad"><i class="habilidad__logo devicon-livewire-plain" style="--c:#fb70a9" aria-hidden="true"></i><span>Livewire</span><div class="estrellas" data-nivel="5"></div></li>
+                            <li class="habilidad"><i class="habilidad__logo devicon-javascript-plain" style="--c:#f7df1e" aria-hidden="true"></i><span>JavaScript</span><div class="estrellas" data-nivel="4"></div></li>
+                            <li class="habilidad"><i class="habilidad__logo devicon-html5-plain" style="--c:#e44d26" aria-hidden="true"></i><span>HTML &amp; CSS</span><div class="estrellas" data-nivel="4"></div></li>
+                            <li class="habilidad"><i class="habilidad__logo devicon-tailwindcss-original" style="--c:#38bdf8" aria-hidden="true"></i><span>Tailwind</span><div class="estrellas" data-nivel="4"></div></li>
+                            <li class="habilidad"><i class="habilidad__logo devicon-vuejs-plain" style="--c:#42b883" aria-hidden="true"></i><span>Vue</span><div class="estrellas" data-nivel="4"></div></li>
+                            <li class="habilidad"><i class="habilidad__logo fa-solid fa-robot" style="--c:#ffa502" aria-hidden="true"></i><span>IA y agentes</span><div class="estrellas" data-nivel="4"></div></li>
+                            <li class="habilidad"><i class="habilidad__logo devicon-postgresql-plain" style="--c:#6ba4e7" aria-hidden="true"></i><span>PostgreSQL</span><div class="estrellas" data-nivel="4"></div></li>
+                            <li class="habilidad"><i class="habilidad__logo devicon-git-plain" style="--c:#f05033" aria-hidden="true"></i><span>Git</span><div class="estrellas" data-nivel="4"></div></li>
+                            <li class="habilidad"><i class="habilidad__logo devicon-docker-plain" style="--c:#2496ed" aria-hidden="true"></i><span>Docker</span><div class="estrellas" data-nivel="4"></div></li>
+                            <li class="habilidad"><i class="habilidad__logo devicon-typescript-plain" style="--c:#4c9be8" aria-hidden="true"></i><span>TypeScript</span><div class="estrellas" data-nivel="3"></div></li>
+                            <li class="habilidad"><i class="habilidad__logo devicon-python-plain" style="--c:#ffd43b" aria-hidden="true"></i><span>Python</span><div class="estrellas" data-nivel="3"></div></li>
+                        </ul>
                     </div>
-                    <div class="item izq">
-                        <h4>Programación Front-end</h4>
-                        <span class="casa">Argentina Programa 4.0
-                            <span class="fecha"></span>
+                    <!-- Profesionales -->
+                    <div class="col aparecer" style="--d:.1s">
+                        <h3>Habilidades profesionales</h3>
+                        <ul class="lista-hab lista-hab--una">
+                            <li class="habilidad"><i class="habilidad__logo fa-solid fa-comments" aria-hidden="true"></i><span>Comunicación</span><div class="estrellas" data-nivel="5"></div></li>
+                            <li class="habilidad"><i class="habilidad__logo fa-solid fa-people-group" aria-hidden="true"></i><span>Trabajo en equipo</span><div class="estrellas" data-nivel="5"></div></li>
+                            <li class="habilidad"><i class="habilidad__logo fa-solid fa-puzzle-piece" aria-hidden="true"></i><span>Resolver problemas</span><div class="estrellas" data-nivel="5"></div></li>
+                            <li class="habilidad"><i class="habilidad__logo fa-solid fa-graduation-cap" aria-hidden="true"></i><span>Autodidacta</span><div class="estrellas" data-nivel="5"></div></li>
+                            <li class="habilidad"><i class="habilidad__logo fa-solid fa-lightbulb" aria-hidden="true"></i><span>Creatividad</span><div class="estrellas" data-nivel="5"></div></li>
+                            <li class="habilidad"><i class="habilidad__logo fa-solid fa-fire" aria-hidden="true"></i><span>Dedicación</span><div class="estrellas" data-nivel="5"></div></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3 class="subtitulo aparecer">Herramientas que utilizo</h3>
+                <p class="ayuda ayuda--centro aparecer">Tocá un logo con aro naranja para ver en qué lo usé.</p>
+                <h4 class="grupo-titulo aparecer">Inteligencia artificial</h4>
+                <ul class="container-buttons aparecer">
+                    <li><button type="button" class="logo-tec" style="--c:#ffa502" data-ir-filtro="ia" data-nombre="Agentes"><i class="fa-solid fa-robot" aria-hidden="true"></i><span>Agentes</span></button></li>
+                    <li><button type="button" class="logo-tec" style="--c:#ffa502" data-ir-filtro="ia" data-nombre="Orquestadores"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i><span>Orquestadores</span></button></li>
+                    <li><button type="button" class="logo-tec" style="--c:#ffa502" data-ir-filtro="ia" data-nombre="Servidores MCP"><i class="fa-solid fa-plug" aria-hidden="true"></i><span>Servidores MCP</span></button></li>
+                    <li><span class="logo-tec" style="--c:#74d3ae"><i class="fa-solid fa-brain" aria-hidden="true"></i><span>OpenAI</span></span></li>
+                    <li><span class="logo-tec" style="--c:#7aa7ff"><i class="fa-solid fa-gem" aria-hidden="true"></i><span>Gemini</span></span></li>
+                    <li><span class="logo-tec" style="--c:#e8a27c"><i class="fa-solid fa-terminal" aria-hidden="true"></i><span>Claude Code</span></span></li>
+                    <li><span class="logo-tec" style="--c:#e6e6e6"><i class="fa-solid fa-code" aria-hidden="true"></i><span>Codex</span></span></li>
+                    <li><span class="logo-tec" style="--c:#c9a36b"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><span>OCR</span></span></li>
+                </ul>
+                <h4 class="grupo-titulo aparecer">Lenguajes</h4>
+                <ul class="container-buttons aparecer">
+                    <li><span class="logo-tec" style="--c:#8892be"><i class="devicon-php-plain" aria-hidden="true"></i><span>PHP</span></span></li>
+                    <li><span class="logo-tec" style="--c:#f7df1e"><i class="devicon-javascript-plain" aria-hidden="true"></i><span>JavaScript</span></span></li>
+                    <li><button type="button" class="logo-tec" style="--c:#4c9be8" data-ir-filtro="typescript" data-nombre="TypeScript"><i class="devicon-typescript-plain" aria-hidden="true"></i><span>TypeScript</span></button></li>
+                    <li><span class="logo-tec" style="--c:#ffd43b"><i class="devicon-python-plain" aria-hidden="true"></i><span>Python</span></span></li>
+                    <li><span class="logo-tec" style="--c:#f89820"><i class="devicon-java-plain" aria-hidden="true"></i><span>Java</span></span></li>
+                    <li><span class="logo-tec" style="--c:#a179dc"><i class="devicon-csharp-plain" aria-hidden="true"></i><span>C#</span></span></li>
+                    <li><span class="logo-tec" style="--c:#659ad2"><i class="devicon-cplusplus-plain" aria-hidden="true"></i><span>C++</span></span></li>
+                    <li><span class="logo-tec" style="--c:#e44d26"><i class="devicon-html5-plain" aria-hidden="true"></i><span>HTML5</span></span></li>
+                    <li><span class="logo-tec" style="--c:#3c99dc"><i class="devicon-css3-plain" aria-hidden="true"></i><span>CSS3</span></span></li>
+                </ul>
+                <h4 class="grupo-titulo aparecer">Frameworks</h4>
+                <ul class="container-buttons aparecer">
+                    <li><button type="button" class="logo-tec" style="--c:#ff2d20" data-ir-filtro="laravel" data-nombre="Laravel"><i class="devicon-laravel-original" aria-hidden="true"></i><span>Laravel</span></button></li>
+                    <li><button type="button" class="logo-tec" style="--c:#fb70a9" data-ir-filtro="livewire" data-nombre="Livewire"><i class="devicon-livewire-plain" aria-hidden="true"></i><span>Livewire</span></button></li>
+                    <li><button type="button" class="logo-tec" style="--c:#42b883" data-ir-filtro="vue" data-nombre="Vue"><i class="devicon-vuejs-plain" aria-hidden="true"></i><span>Vue</span></button></li>
+                    <li><button type="button" class="logo-tec" style="--c:#8bc0d0" data-ir-filtro="alpine" data-nombre="Alpine.js"><i class="devicon-alpinejs-original" aria-hidden="true"></i><span>Alpine.js</span></button></li>
+                    <li><span class="logo-tec" style="--c:#38bdf8"><i class="devicon-tailwindcss-original" aria-hidden="true"></i><span>Tailwind</span></span></li>
+                    <li><span class="logo-tec" style="--c:#9461fb"><i class="devicon-bootstrap-plain" aria-hidden="true"></i><span>Bootstrap</span></span></li>
+                    <li><span class="logo-tec" style="--c:#e0234e"><i class="devicon-nestjs-original" aria-hidden="true"></i><span>NestJS</span></span></li>
+                    <li><span class="logo-tec" style="--c:#ee4323"><i class="devicon-codeigniter-plain" aria-hidden="true"></i><span>CodeIgniter</span></span></li>
+                </ul>
+                <h4 class="grupo-titulo aparecer">Bases de datos e infraestructura</h4>
+                <ul class="container-buttons aparecer">
+                    <li><button type="button" class="logo-tec" style="--c:#e8554a" data-ir-filtro="sqlserver" data-nombre="SQL Server"><i class="devicon-microsoftsqlserver-plain" aria-hidden="true"></i><span>SQL Server</span></button></li>
+                    <li><button type="button" class="logo-tec" style="--c:#6ba4e7" data-ir-filtro="postgres" data-nombre="PostgreSQL"><i class="devicon-postgresql-plain" aria-hidden="true"></i><span>PostgreSQL</span></button></li>
+                    <li><button type="button" class="logo-tec" style="--c:#2496ed" data-ir-filtro="docker" data-nombre="Docker"><i class="devicon-docker-plain" aria-hidden="true"></i><span>Docker</span></button></li>
+                    <li><span class="logo-tec" style="--c:#f2c744"><i class="devicon-linux-plain" aria-hidden="true"></i><span>Linux</span></span></li>
+                    <li><span class="logo-tec" style="--c:#22b455"><i class="devicon-nginx-original" aria-hidden="true"></i><span>Nginx</span></span></li>
+                    <li><span class="logo-tec" style="--c:#ff9900"><i class="devicon-amazonwebservices-plain-wordmark" aria-hidden="true"></i><span>AWS</span></span></li>
+                    <li><span class="logo-tec" style="--c:#e6e6e6"><i class="devicon-railway-original" aria-hidden="true"></i><span>Railway</span></span></li>
+                </ul>
+                <h4 class="grupo-titulo aparecer">Herramientas</h4>
+                <ul class="container-buttons aparecer">
+                    <li><span class="logo-tec" style="--c:#f05033"><i class="devicon-git-plain" aria-hidden="true"></i><span>Git</span></span></li>
+                    <li><span class="logo-tec" style="--c:#e6e6e6"><i class="devicon-github-original" aria-hidden="true"></i><span>GitHub</span></span></li>
+                    <li><span class="logo-tec" style="--c:#c9a36b"><i class="devicon-composer-line" aria-hidden="true"></i><span>Composer</span></span></li>
+                    <li><span class="logo-tec" style="--c:#b07cff"><i class="devicon-vitejs-plain" aria-hidden="true"></i><span>Vite</span></span></li>
+                    <li><span class="logo-tec" style="--c:#e0453a"><i class="devicon-npm-original-wordmark" aria-hidden="true"></i><span>npm</span></span></li>
+                    <li><span class="logo-tec" style="--c:#3ea6f2"><i class="devicon-vscode-plain" aria-hidden="true"></i><span>VS Code</span></span></li>
+                    <li><span class="logo-tec" style="--c:#5391fe"><i class="devicon-powershell-plain" aria-hidden="true"></i><span>PowerShell</span></span></li>
+                    <li><span class="logo-tec" style="--c:#b29ddb"><i class="devicon-sentry-original" aria-hidden="true"></i><span>Sentry</span></span></li>
+                    <li><span class="logo-tec" style="--c:#45ba4b"><i class="devicon-playwright-plain" aria-hidden="true"></i><span>Playwright</span></span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- seccion proyectos -->
+        <section id="proyectos" class="portfolio">
+            <div class="contenido-seccion">
+                <h2 class="titulo aparecer">En qué trabajé</h2>
+                <p class="ayuda ayuda--centro aparecer">El tipo de cosas que construí. Filtrá por tecnología.</p>
+
+                <div class="filtros aparecer" id="filtros" role="group" aria-label="Filtrar proyectos por tecnología">
+                    <button type="button" class="filtro es-activo" data-filtro="todos" aria-pressed="true">Todos</button>
+                    <button type="button" class="filtro" data-filtro="ia" aria-pressed="false">IA y agentes</button>
+                    <button type="button" class="filtro" data-filtro="laravel" aria-pressed="false">Laravel</button>
+                    <button type="button" class="filtro" data-filtro="livewire" aria-pressed="false">Livewire</button>
+                    <button type="button" class="filtro" data-filtro="vue" aria-pressed="false">Vue</button>
+                    <button type="button" class="filtro" data-filtro="inertia" aria-pressed="false">Inertia</button>
+                    <button type="button" class="filtro" data-filtro="alpine" aria-pressed="false">Alpine.js</button>
+                    <button type="button" class="filtro" data-filtro="typescript"
+                        aria-pressed="false">TypeScript</button>
+                    <button type="button" class="filtro" data-filtro="sqlserver" aria-pressed="false">SQL
+                        Server</button>
+                    <button type="button" class="filtro" data-filtro="postgres" aria-pressed="false">PostgreSQL</button>
+                    <button type="button" class="filtro" data-filtro="docker" aria-pressed="false">Docker</button>
+                </div>
+                <p class="filtros__estado" id="filtrosEstado" aria-live="polite">12 áreas</p>
+
+                <div class="proyectos" id="listaProyectos">
+
+                    <article class="proyecto aparecer" data-tec="ia laravel">
+                        <div class="proyecto__icono"><i class="fa-solid fa-robot" aria-hidden="true"></i></div>
+                        <h3>Asistentes con IA</h3>
+                        <p>Un chat dentro del sistema que consulta los datos y prepara acciones que la persona confirma.</p>
+                        <ul class="proyecto__logos">
+                            <li style="--c:#ff2d20" title="Laravel"><i class="devicon-laravel-original" aria-hidden="true"></i><span class="solo-lectores">Laravel</span></li>
+                            <li style="--c:#8892be" title="PHP"><i class="devicon-php-plain" aria-hidden="true"></i><span class="solo-lectores">PHP</span></li>
+                            <li style="--c:#f7df1e" title="JavaScript"><i class="devicon-javascript-plain" aria-hidden="true"></i><span class="solo-lectores">JavaScript</span></li>
+                            <li style="--c:#74d3ae" title="OpenAI y Gemini"><i class="fa-solid fa-brain" aria-hidden="true"></i><span class="solo-lectores">OpenAI y Gemini</span></li>
+                        </ul>
+                    </article>
+
+                    <article class="proyecto aparecer" data-tec="ia laravel">
+                        <div class="proyecto__icono"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></div>
+                        <h3>Orquestación de agentes</h3>
+                        <p>Un coordinador reparte cada pedido entre modelos y herramientas, con límites y costos medidos.</p>
+                        <ul class="proyecto__logos">
+                            <li style="--c:#ff2d20" title="Laravel"><i class="devicon-laravel-original" aria-hidden="true"></i><span class="solo-lectores">Laravel</span></li>
+                            <li style="--c:#8892be" title="PHP"><i class="devicon-php-plain" aria-hidden="true"></i><span class="solo-lectores">PHP</span></li>
+                            <li style="--c:#74d3ae" title="OpenAI y Gemini"><i class="fa-solid fa-brain" aria-hidden="true"></i><span class="solo-lectores">OpenAI y Gemini</span></li>
+                        </ul>
+                    </article>
+
+                    <article class="proyecto aparecer" data-tec="ia laravel">
+                        <div class="proyecto__icono"><i class="fa-solid fa-plug" aria-hidden="true"></i></div>
+                        <h3>Servidores MCP</h3>
+                        <p>Conectores para que Claude y otros asistentes consulten un sistema con los permisos de cada usuario.</p>
+                        <ul class="proyecto__logos">
+                            <li style="--c:#ff2d20" title="Laravel"><i class="devicon-laravel-original" aria-hidden="true"></i><span class="solo-lectores">Laravel</span></li>
+                            <li style="--c:#8892be" title="PHP"><i class="devicon-php-plain" aria-hidden="true"></i><span class="solo-lectores">PHP</span></li>
+                            <li style="--c:#ffa502" title="MCP"><i class="fa-solid fa-plug" aria-hidden="true"></i><span class="solo-lectores">MCP</span></li>
+                        </ul>
+                    </article>
+
+                    <article class="proyecto aparecer" data-tec="laravel sqlserver">
+                        <div class="proyecto__icono"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></div>
+                        <h3>Reservas y turnos</h3>
+                        <p>Grillas de disponibilidad, turnos fijos y bloqueo para que nadie reserve dos veces lo mismo.</p>
+                        <ul class="proyecto__logos">
+                            <li style="--c:#ff2d20" title="Laravel"><i class="devicon-laravel-original" aria-hidden="true"></i><span class="solo-lectores">Laravel</span></li>
+                            <li style="--c:#8892be" title="PHP"><i class="devicon-php-plain" aria-hidden="true"></i><span class="solo-lectores">PHP</span></li>
+                            <li style="--c:#e8554a" title="SQL Server"><i class="devicon-microsoftsqlserver-plain" aria-hidden="true"></i><span class="solo-lectores">SQL Server</span></li>
+                            <li style="--c:#38bdf8" title="Tailwind"><i class="devicon-tailwindcss-original" aria-hidden="true"></i><span class="solo-lectores">Tailwind</span></li>
+                        </ul>
+                    </article>
+
+                    <article class="proyecto aparecer" data-tec="laravel sqlserver">
+                        <div class="proyecto__icono"><i class="fa-solid fa-cash-register" aria-hidden="true"></i></div>
+                        <h3>Cobros, caja y facturación</h3>
+                        <p>Cajas, ventas, stock y facturación electrónica con AFIP.</p>
+                        <ul class="proyecto__logos">
+                            <li style="--c:#ff2d20" title="Laravel"><i class="devicon-laravel-original" aria-hidden="true"></i><span class="solo-lectores">Laravel</span></li>
+                            <li style="--c:#8892be" title="PHP"><i class="devicon-php-plain" aria-hidden="true"></i><span class="solo-lectores">PHP</span></li>
+                            <li style="--c:#e8554a" title="SQL Server"><i class="devicon-microsoftsqlserver-plain" aria-hidden="true"></i><span class="solo-lectores">SQL Server</span></li>
+                        </ul>
+                    </article>
+
+                    <article class="proyecto aparecer" data-tec="laravel livewire sqlserver postgres">
+                        <div class="proyecto__icono"><i class="fa-solid fa-users-gear" aria-hidden="true"></i></div>
+                        <h3>Sistemas multiempresa</h3>
+                        <p>Cada empresa con sus datos separados, sus roles y sus permisos.</p>
+                        <ul class="proyecto__logos">
+                            <li style="--c:#ff2d20" title="Laravel"><i class="devicon-laravel-original" aria-hidden="true"></i><span class="solo-lectores">Laravel</span></li>
+                            <li style="--c:#fb70a9" title="Livewire"><i class="devicon-livewire-plain" aria-hidden="true"></i><span class="solo-lectores">Livewire</span></li>
+                            <li style="--c:#e8554a" title="SQL Server"><i class="devicon-microsoftsqlserver-plain" aria-hidden="true"></i><span class="solo-lectores">SQL Server</span></li>
+                            <li style="--c:#6ba4e7" title="PostgreSQL"><i class="devicon-postgresql-plain" aria-hidden="true"></i><span class="solo-lectores">PostgreSQL</span></li>
+                        </ul>
+                    </article>
+
+                    <article class="proyecto aparecer" data-tec="ia laravel vue inertia docker">
+                        <div class="proyecto__icono"><i class="fa-solid fa-file-invoice" aria-hidden="true"></i></div>
+                        <h3>Lectura de documentos con IA</h3>
+                        <p>Extracción automática de datos de facturas con OCR e inteligencia artificial.</p>
+                        <ul class="proyecto__logos">
+                            <li style="--c:#ff2d20" title="Laravel"><i class="devicon-laravel-original" aria-hidden="true"></i><span class="solo-lectores">Laravel</span></li>
+                            <li style="--c:#42b883" title="Vue"><i class="devicon-vuejs-plain" aria-hidden="true"></i><span class="solo-lectores">Vue</span></li>
+                            <li style="--c:#2496ed" title="Docker"><i class="devicon-docker-plain" aria-hidden="true"></i><span class="solo-lectores">Docker</span></li>
+                        </ul>
+                    </article>
+
+                    <article class="proyecto aparecer" data-tec="laravel alpine postgres">
+                        <div class="proyecto__icono"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i></div>
+                        <h3>Mapas</h3>
+                        <p>Planos editables, ubicaciones y tableros con mapas interactivos.</p>
+                        <ul class="proyecto__logos">
+                            <li style="--c:#ff2d20" title="Laravel"><i class="devicon-laravel-original" aria-hidden="true"></i><span class="solo-lectores">Laravel</span></li>
+                            <li style="--c:#8bc0d0" title="Alpine.js"><i class="devicon-alpinejs-original" aria-hidden="true"></i><span class="solo-lectores">Alpine.js</span></li>
+                            <li style="--c:#f7df1e" title="JavaScript"><i class="devicon-javascript-plain" aria-hidden="true"></i><span class="solo-lectores">JavaScript</span></li>
+                            <li style="--c:#6ba4e7" title="PostgreSQL"><i class="devicon-postgresql-plain" aria-hidden="true"></i><span class="solo-lectores">PostgreSQL</span></li>
+                        </ul>
+                    </article>
+
+                    <article class="proyecto aparecer" data-tec="laravel vue inertia">
+                        <div class="proyecto__icono"><i class="fa-solid fa-bolt" aria-hidden="true"></i></div>
+                        <h3>Tiempo real y automatización</h3>
+                        <p>Chat y avisos en vivo, tareas programadas y colas de trabajo.</p>
+                        <ul class="proyecto__logos">
+                            <li style="--c:#ff2d20" title="Laravel"><i class="devicon-laravel-original" aria-hidden="true"></i><span class="solo-lectores">Laravel</span></li>
+                            <li style="--c:#42b883" title="Vue"><i class="devicon-vuejs-plain" aria-hidden="true"></i><span class="solo-lectores">Vue</span></li>
+                            <li style="--c:#f7df1e" title="JavaScript"><i class="devicon-javascript-plain" aria-hidden="true"></i><span class="solo-lectores">JavaScript</span></li>
+                        </ul>
+                    </article>
+
+                    <article class="proyecto aparecer" data-tec="laravel livewire alpine vue typescript">
+                        <div class="proyecto__icono"><i class="fa-solid fa-chart-column" aria-hidden="true"></i></div>
+                        <h3>Paneles y reportes</h3>
+                        <p>Tableros con indicadores, tablas filtrables y exportación a Excel y PDF.</p>
+                        <ul class="proyecto__logos">
+                            <li style="--c:#ff2d20" title="Laravel"><i class="devicon-laravel-original" aria-hidden="true"></i><span class="solo-lectores">Laravel</span></li>
+                            <li style="--c:#fb70a9" title="Livewire"><i class="devicon-livewire-plain" aria-hidden="true"></i><span class="solo-lectores">Livewire</span></li>
+                            <li style="--c:#8bc0d0" title="Alpine.js"><i class="devicon-alpinejs-original" aria-hidden="true"></i><span class="solo-lectores">Alpine.js</span></li>
+                            <li style="--c:#42b883" title="Vue"><i class="devicon-vuejs-plain" aria-hidden="true"></i><span class="solo-lectores">Vue</span></li>
+                            <li style="--c:#4c9be8" title="TypeScript"><i class="devicon-typescript-plain" aria-hidden="true"></i><span class="solo-lectores">TypeScript</span></li>
+                        </ul>
+                    </article>
+
+                    <article class="proyecto aparecer" data-tec="laravel livewire sqlserver">
+                        <div class="proyecto__icono"><i class="fa-solid fa-qrcode" aria-hidden="true"></i></div>
+                        <h3>Inventario con QR</h3>
+                        <p>Etiquetas con código QR, importaciones masivas y alertas de vencimiento.</p>
+                        <ul class="proyecto__logos">
+                            <li style="--c:#ff2d20" title="Laravel"><i class="devicon-laravel-original" aria-hidden="true"></i><span class="solo-lectores">Laravel</span></li>
+                            <li style="--c:#fb70a9" title="Livewire"><i class="devicon-livewire-plain" aria-hidden="true"></i><span class="solo-lectores">Livewire</span></li>
+                            <li style="--c:#e8554a" title="SQL Server"><i class="devicon-microsoftsqlserver-plain" aria-hidden="true"></i><span class="solo-lectores">SQL Server</span></li>
+                        </ul>
+                    </article>
+
+                    <article class="proyecto aparecer" data-tec="docker laravel">
+                        <div class="proyecto__icono"><i class="fa-solid fa-server" aria-hidden="true"></i></div>
+                        <h3>Despliegue y pruebas</h3>
+                        <p>Publicación en servidores Linux con Docker y pruebas automatizadas antes de cada cambio.</p>
+                        <ul class="proyecto__logos">
+                            <li style="--c:#2496ed" title="Docker"><i class="devicon-docker-plain" aria-hidden="true"></i><span class="solo-lectores">Docker</span></li>
+                            <li style="--c:#f2c744" title="Linux"><i class="devicon-linux-plain" aria-hidden="true"></i><span class="solo-lectores">Linux</span></li>
+                            <li style="--c:#22b455" title="Nginx"><i class="devicon-nginx-original" aria-hidden="true"></i><span class="solo-lectores">Nginx</span></li>
+                            <li style="--c:#ff2d20" title="Laravel"><i class="devicon-laravel-original" aria-hidden="true"></i><span class="solo-lectores">Laravel</span></li>
+                        </ul>
+                    </article>
+                </div>
+
+                <p class="proyectos__vacio" id="proyectosVacio" hidden>No hay áreas con ese filtro.</p>
+            </div>
+        </section>
+
+        <!-- seccion curriculum -->
+        <section id="curriculum" class="curriculum">
+            <div class="contenido-seccion">
+                <h2 class="titulo aparecer">Currículum</h2>
+                <div class="curriculum__descarga aparecer">
+                    <a class="boton" href="cv/CV_Rodolfo_Ivan_Riquelme.pdf" download="CV_Rodolfo_Ivan_Riquelme.pdf"
+                        data-descarga>
+                        <i class="fa-solid fa-download" aria-hidden="true"></i>
+                        <span>Descargar CV en PDF</span>
+                    </a>
+                </div>
+
+                <div class="fila" data-linea>
+                    <div class="col izquierda">
+                        <h3 class="aparecer">Experiencia</h3>
+
+                        <div class="item izq aparecer">
+                            <h4>Desarrollador Full Stack</h4>
+                            <span class="casa">LX Argentina</span>
+                            <span class="fecha">Dic. 2023 - Actualidad</span>
+                            <p>
+                                Desarrollo aplicaciones en Laravel con permisos por rol y acceso independiente para
+                                cada empresa. Diseño bases de datos en SQL Server y creo paneles con Livewire, Blade y
+                                JavaScript. Automatizo documentos y avisos con colas y tareas programadas.
+                            </p>
                             <div class="conectori">
                                 <div class="circuloi"></div>
                             </div>
-                    </div>
-                    <div class="item izq">
-                        <h4>Curso de JavaScript</h4>
-                        <span class="casa">Curso Particular</span>
-                        <span class="fecha">2025</span>
-                        <p>
-                            Profundización en JavaScript moderno (ES6+), manejo del DOM,<br>
-                            eventos, asincronía y consumo de APIs REST.
-                        </p>
-                        <div class="conectori">
-                            <div class="circuloi"></div>
                         </div>
-                    </div>
-                </div>
 
-                <div class="col derecha">
+                        <div class="item izq aparecer">
+                            <h4>Técnico de PC</h4>
+                            <span class="casa">Trabajo independiente</span>
+                            <span class="fecha">Ene. 2017 - Actualidad</span>
+                            <p>
+                                Armo, reparo y actualizo computadoras de escritorio. Diagnostico fallas de hardware y
+                                asesoro en la selección de componentes.
+                            </p>
+                            <div class="conectori">
+                                <div class="circuloi"></div>
+                            </div>
+                        </div>
 
-                    <div class="item der">
-                        <h4>Desarrollo Web (orientado a comercio electrónico 2) </h4>
-                        <span class="casa">Facultad de Ciencias Exactas</span>
-                        <span class="fecha"></span>
-                        <p>
-                            Gestión de alojamiento web.
-                            Comercio electrónico orientado al desarrollo de software
-                            Despliegue de tienda Online.
+                        <div class="item izq aparecer">
+                            <h4>Curso de JavaScript</h4>
+                            <span class="casa">Curso particular</span>
+                            <span class="fecha">2025</span>
+                            <p>
+                                JavaScript moderno (ES6+), manejo del DOM, eventos, asincronía y consumo de APIs REST.
+                            </p>
+                            <div class="conectori">
+                                <div class="circuloi"></div>
+                            </div>
+                        </div>
 
-                        </p>
-                        <div class="conectord">
-                            <div class="circulod"></div>
+                        <div class="item izq aparecer">
+                            <h4>Programación Front-end · Procesamiento de datos con Python</h4>
+                            <span class="casa">Argentina Programa 4.0</span>
+                            <div class="conectori">
+                                <div class="circuloi"></div>
+                            </div>
                         </div>
                     </div>
-                    <div class="item der">
-                        <h4>Taller Python</h4>
-                        <span class="casa">Universidad Nacional del Nordeste</span>
-                        <span class="fecha"></span>
-                        <p>introduccion a phyton</p>
-                        <div class="conectord">
-                            <div class="circulod"></div>
+
+                    <div class="col derecha">
+                        <h3 class="aparecer">Educación</h3>
+
+                        <div class="item der aparecer">
+                            <h4>Licenciatura en Sistemas de Información</h4>
+                            <span class="casa">Universidad Nacional del Nordeste</span>
+                            <span class="fecha">En curso</span>
+                            <div class="conectord">
+                                <div class="circulod"></div>
+                            </div>
                         </div>
-                    </div>
-                    <div class="item der">
-                        <h4>Procesamiento de datos con Python</h4>
-                        <span class="casa">Argentina Programa 4.0</span>
-                        <span class="fecha"></span>
-                        <div class="conectord">
-                            <div class="circulod"></div>
+
+                        <div class="item der aparecer">
+                            <h4>Desarrollo Web orientado a comercio electrónico 1 y 2</h4>
+                            <span class="casa">Universidad Nacional del Nordeste</span>
+                            <p>
+                                Front-end, base de datos, back-end con PHP y diseño MVC, alojamiento web y despliegue
+                                de una tienda online.
+                            </p>
+                            <div class="conectord">
+                                <div class="circulod"></div>
+                            </div>
                         </div>
-                    </div>
-                    <div class="item der">
-                        <h4>Desarrollador Web (PHP, Laravel, Livewire 3)</h4>
-                        <span class="casa">Empresa Privada</span>
-                        <span class="fecha">2024 - Actualidad</span>
-                        <p>
-                            Desarrollo de funcionalidades backend con PHP moderno usando Laravel 10 y Livewire 3.<br>
-                            Manejo de componentes dinámicos en el frontend mediante JavaScript.<br>
-                            Integración de bases de datos relacionales con SQL Server.<br>
-                            Implementación del patrón Modelo-Vista-Controlador (MVC) siguiendo buenas prácticas de
-                            desarrollo.
-                        </p>
-                        <div class="conectord">
-                            <div class="circulod"></div>
+
+                        <div class="item der aparecer">
+                            <h4>Base de Datos · Taller Python</h4>
+                            <span class="casa">Universidad Nacional del Nordeste</span>
+                            <p>Modelado relacional, normalización y desarrollo de bases de datos.</p>
+                            <div class="conectord">
+                                <div class="circulod"></div>
+                            </div>
+                        </div>
+
+                        <div class="item der aparecer">
+                            <h4>Bachiller con orientación en Ciencias Sociales</h4>
+                            <span class="casa">Escuela Normal Dr. Juan Pujol</span>
+                            <span class="fecha">2016</span>
+                            <div class="conectord">
+                                <div class="circulod"></div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
-    <!-- seccion portfolio -->
-    <!--
-<section id="portfolio" class="portfolio">
-  <div class="contenido-seccion">
-    <h2>Portfolio</h2>
-    <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="false">
-      <div class="carousel-indicators">
-        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
-        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
-      </div>
-      <div class="carousel-inner">
-        <div class="carousel-item active">
-          <img src="img/carrusel1.jpg" class="d-block w-100" alt="...">
-          <div class="carousel-caption d-none d-md-block">
-            <h5>Primer Slider</h5>
-            <p></p>
-          </div>
-        </div>
-        <div class="carousel-item">
-          <img src="img/carrusel2.jpg" class="d-block w-100" alt="...">
-          <div class="carousel-caption d-none d-md-block">
-            <h5>Segundo Slider</h5>
-            <p></p>
-          </div>
-        </div>
-        <div class="carousel-item">
-          <img src="img/carrusel3.jpg" class="d-block w-100" alt="...">
-          <div class="carousel-caption d-none d-md-block">
-            <h5>Tercer slider</h5>
-            <p></p>
-          </div>
-        </div>
-      </div>
-      <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
-        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Atrás</span>
-      </button>
-      <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
-        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Siguiente</span>
-      </button>
-    </div>
-  </div>
-</section>
--->
+        </section>
 
-    <!-- seccion contacto -->
-    <section id="contacto" class="contacto">
-        <STYLE>
-            A {
-                text-decoration: none;
-            }
-        </STYLE>
-        <div class="seccion-contacto">
-            <h2>Contacto</h2>
-            <a href="mailto:xfxivan@gmai.com">
-                <button type="submit">
-                    Enviar Correo<i class="fa-solid fa-paper-plane"></i>
-                    <span class="overlay"></span>
+        <!-- seccion contacto -->
+        <section id="contacto" class="contacto">
+            <div class="seccion-contacto">
+                <h2 class="titulo aparecer">Contacto</h2>
+
+                <button type="button" class="correo aparecer" id="copiarCorreo" data-correo="xfxivan@gmail.com"
+                    aria-label="Copiar el correo xfxivan@gmail.com">
+                    <span class="correo__texto">xfxivan@gmail.com</span>
+                    <span class="correo__accion"><i class="fa-regular fa-copy" aria-hidden="true"></i><span
+                            id="copiarTexto">Copiar</span></span>
                 </button>
-            </a>
-        </div>
-    </section>
-    <!-- footer bootstrap 5.2 -->
-    <footer class="text-center">
-        <!-- Grid container -->
-        <div class="container p-4 pb-0">
-            <!-- Section: Social media -->
-            <section class="mb-4">
-                <a class="btn btn-outline-light btn-floating m-1" href="https://wa.me/5493794263274" role="button"> <i
-                        class="fa-brands fa-whatsapp"></i>
-                </a>
 
-                <!-- Linkedin -->
-                <a class="btn btn-outline-light btn-floating m-1"
-                    href="https://www.linkedin.com/in/ivan-riquelme-9674a9264/" role="button"><i
-                        class="fa-brands fa-linkedin"></i>
-                </a>
+                <div class="contacto__botones aparecer">
+                    <a class="boton-contacto" href="mailto:xfxivan@gmail.com">
+                        Enviar Correo<i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                        <span class="overlay"></span>
+                    </a>
+                    <a class="boton-contacto" href="https://wa.me/5493794263274" target="_blank" rel="noopener">
+                        WhatsApp<i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                        <span class="overlay"></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
 
-                <!-- Github -->
-                <a class="btn btn-outline-light btn-floating m-1" href="fa-brands fa-whatsapp" role="button"><i
-                        class="fa-brands fa-github"></i>
-                </a>
-            </section>
-            <!-- Section: Social media -->
+    <footer class="pie">
+        <div class="redes">
+            <a href="https://wa.me/5493794263274" target="_blank" rel="noopener" aria-label="WhatsApp"><i
+                    class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+            <a href="https://www.linkedin.com/in/ivan-riquelme-9674a9264/" target="_blank" rel="noopener"
+                aria-label="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
+            <a href="https://github.com/Ivanlp96" target="_blank" rel="noopener" aria-label="GitHub"><i
+                    class="fa-brands fa-github" aria-hidden="true"></i></a>
         </div>
-        <!-- Grid container -->
-
-        <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.2);">
-        </div>
-        <div class="text-center p-3">© 2025 Iván Riquelme</div>
+        <p>© <span id="anio">2026</span> Ivan Riquelme</p>
     </footer>
+
+    <button class="arriba" id="arriba" type="button" aria-label="Volver arriba">
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
     <script src="js/funciones.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"
-        integrity="sha384-oBqDVmMz9ATKxIep9tiCxS/Z9fNfEXiDAYTujMAeBAsjFuCZSmKbSSUnQlmh/jp3"
-        crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"
-        integrity="sha384-mQ93GR66B00ZXjt0YO5KlohRA5SY2XofN4zfuZxLkoj1gXtW8ANNCe9d5Y3eG5eD"
-        crossorigin="anonymous"></script>
 </body>
 
 </html>
