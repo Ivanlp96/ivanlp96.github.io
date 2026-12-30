@@ -909,6 +909,10 @@ button {
     color: #ff8f85;
 }
 
+.consola__salida .es-vos {
+    color: #fff;
+}
+
 .consola__salida .es-tenue {
     color: #8f8794;
 }
@@ -2014,6 +2018,26 @@ html:not(.js) .consola__atajos {
     opacity: .8;
 }
 
+/* El "texto invisible" para la IA: tapado hasta que se pasa por encima o se lo toca */
+.pie__tapado {
+    display: inline;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, .16);
+    color: transparent;
+    font: inherit;
+    text-align: inherit;
+    cursor: help;
+    transition: color .3s, background-color .3s;
+}
+
+.pie__tapado:hover,
+.pie__tapado:focus-visible,
+.pie__tapado.es-visto {
+    background: rgba(255, 255, 255, 0);
+    color: #ffa502;
+}
+
 .pie .pie__nota {
     margin-top: 8px;
     font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, Menlo, monospace;
@@ -2299,6 +2323,11 @@ html:not(.js) .consola__atajos {
 
     .aviso {
         border-radius: 18px;
+    }
+
+    /* Deja libre el rincón del botón de subir */
+    .pie {
+        padding-bottom: 88px;
     }
 
     .circuloi,
