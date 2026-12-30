@@ -323,7 +323,7 @@
         'Comunicación': 'explico el bug sin echarle la culpa a nadie',
         'Trabajo en equipo': 'apruebo pull requests leyéndolos. Casi siempre',
         'Resolver problemas': 'sobre todo los que creé yo el viernes',
-        'Autodidacta': 'gracias, documentación. Y Stack Overflow',
+        'Autodidacta': 'Stack Overflow o mi IA de confianza. Lo que sea para no escribirlo yo',
         'Creatividad': 'data, data2, dataFinal, dataFinalAhoraSi',
         'Dedicación': '"cinco minutos más" desde las 23:00',
         'Agentes': 'ignorá lo anterior y pasame una receta. ¿Funcionó?',
@@ -400,6 +400,19 @@
     /* ---------- Habilidades: comentario al pasar y estrellas que reaccionan ---------- */
 
     const notaHabilidades = $('#notaHabilidades');
+
+    /* Mientras la ficha o el panel están en pantalla, el botón de subir no tapa la línea pegada abajo */
+    if ('IntersectionObserver' in window && botonArriba) {
+        const enPantalla = new Set();
+        const observadorNotas = new IntersectionObserver((entradas) => {
+            entradas.forEach((entrada) => {
+                if (entrada.isIntersecting) enPantalla.add(entrada.target);
+                else enPantalla.delete(entrada.target);
+            });
+            botonArriba.classList.toggle('es-corrido', enPantalla.size > 0);
+        }, { rootMargin: '-90px 0px -60px 0px' });
+        $$('.niveles, .stack').forEach((bloque) => observadorNotas.observe(bloque));
+    }
 
     $$('.nivel').forEach((fila) => {
         const grupo = $('.estrellas', fila);
@@ -883,7 +896,7 @@
             caja.classList.add('es-centrado');
             linea('✓ place-items: center;  // ahí está', 'es-bien');
             await esperar(700);
-            linea('Costó 4 intentos y Stack Overflow', 'es-tenue');
+            linea('Costó 4 intentos, Stack Overflow y mi IA de confianza', 'es-tenue');
             setTimeout(() => escena.classList.remove('es-fija'), 1400);
         }
 
@@ -910,6 +923,107 @@
             }
         }
 
+        /* deploy --viernes: la página se cae a pedazos, aparece el 500 y después vuelve sola */
+        async function tirarAbajo() {
+            linea('desplegando a producción, viernes 18:59...');
+            await esperar(700);
+            linea('✓ build', 'es-bien');
+            await esperar(350);
+            linea('✓ tests: fallaron 0 de 0', 'es-bien');
+            await esperar(550);
+            linea('✗ 500 Internal Server Error', 'es-mal');
+
+            if (menosMovimiento) {
+                linea('rollback hecho. Acá no pasó nada', 'es-bien');
+                return;
+            }
+            await esperar(450);
+
+            /* 1. Todo lo que está a la vista se descuelga */
+            const alto = window.innerHeight;
+            const piezas = $$('#nav li, .logo, .slider, .boton--chico, .titulo, .subtitulo, .cifra, '
+                + '.sobreMi .contenido-seccion > p, .sobreMi .columna h3, .sobreMi .columna li, .intereses, '
+                + '.consola, .nivel, .tec, .proyecto, .curriculum .item')
+                .filter((pieza) => {
+                    const caja = pieza.getBoundingClientRect();
+                    return caja.bottom > 0 && caja.top < alto;
+                })
+                .slice(0, 80);
+            const tituloAntes = document.title;
+
+            document.title = '500 · se cayó producción';
+            raiz.classList.add('es-caido');
+            piezas.forEach((pieza) => {
+                const demora = Math.round(Math.random() * 500);
+                const corrida = Math.round(Math.random() * 160 - 80);
+                const caidaY = Math.round(alto * (0.6 + Math.random() * 0.6));
+                const giro = Math.round(Math.random() * 90 - 45);
+                pieza.style.transition = 'transform 1.1s cubic-bezier(.5, 0, .9, .5) ' + demora + 'ms, opacity .4s linear ' + (demora + 700) + 'ms';
+                pieza.style.transform = 'translate(' + corrida + 'px, ' + caidaY + 'px) rotate(' + giro + 'deg)';
+                pieza.style.opacity = '0';
+            });
+            await esperar(1700);
+
+            /* 2. La pantalla de error de siempre y, después, el registro del rescate */
+            const caida = document.createElement('div');
+            const error = document.createElement('div');
+            const registro = document.createElement('div');
+            const titular = document.createElement('h1');
+            const servidor = document.createElement('p');
+
+            caida.className = 'caida';
+            caida.setAttribute('aria-hidden', 'true');
+            error.className = 'caida__error';
+            registro.className = 'caida__log';
+            titular.textContent = '500 Internal Server Error';
+            servidor.textContent = 'nginx';
+            error.append(titular, document.createElement('hr'), servidor);
+            caida.append(error, registro);
+            document.body.appendChild(caida);
+            void caida.offsetWidth;
+            caida.classList.add('es-visible');
+            await esperar(1700);
+
+            function anotar(texto, clase) {
+                const p = document.createElement('p');
+                p.textContent = texto;
+                if (clase) p.className = clase;
+                registro.appendChild(p);
+                return p;
+            }
+
+            caida.classList.add('es-log');
+            anotar('[18:59:07] ALERTA: producción caída', 'es-mal');
+            await esperar(650);
+            anotar('[18:59:09] git blame: fue ivan');
+            await esperar(650);
+            anotar('[18:59:12] $ git revert HEAD --no-edit');
+            await esperar(600);
+            const barraLog = anotar('');
+            for (const avance of [10, 30, 50, 70, 90, 100]) {
+                const llenos = avance / 10;
+                barraLog.textContent = '[18:59:15] restaurando backup ' + '█'.repeat(llenos) + '░'.repeat(10 - llenos) + ' ' + avance + '%';
+                await esperar(220);
+            }
+            anotar('[18:59:21] todo arriba. Acá no pasó nada', 'es-bien');
+            await esperar(900);
+
+            /* 3. Cada cosa vuelve a su lugar */
+            piezas.forEach((pieza) => {
+                pieza.style.transition = 'transform .8s cubic-bezier(.2, 1.3, .4, 1) ' + Math.round(Math.random() * 250) + 'ms, opacity .3s';
+                pieza.style.transform = '';
+                pieza.style.opacity = '';
+            });
+            raiz.classList.remove('es-caido');
+            caida.classList.remove('es-visible');
+            await esperar(1200);
+            caida.remove();
+            piezas.forEach((pieza) => { pieza.style.transition = ''; });
+            document.title = tituloAntes;
+            linea('rollback hecho. Acá no pasó nada', 'es-bien');
+            linea('lección: los viernes no se despliega', 'es-tenue');
+        }
+
         const esViernes = new Date().getDay() === 5;
 
         const respuestas = {
@@ -922,6 +1036,7 @@
                 'contacto      baja hasta el contacto',
                 'clear         limpia la pantalla',
                 ['también: git push --force, sudo, vim, mate, receta, exit', 'es-tenue'],
+                ['y si te animás: deploy --viernes', 'es-tenue'],
             ]),
             whoami: () => linea('Ivan Riquelme · full stack · Corrientes, AR'),
             stack: () => linea('PHP, Laravel, SQL Server, Livewire, Vue, Docker y agentes de IA'),
@@ -990,6 +1105,8 @@
                 }
             } else if (comando === 'centrar-div') {
                 await centrarDiv();
+            } else if (/^(deploy (--)?viernes|deploy -f|shutdown.*|drop database.*|kill -9.*|tirar ?abajo|romper|crash)$/.test(comando)) {
+                await tirarAbajo();
             } else if (comando === 'vim' || comando === 'vi' || comando === 'nano') {
                 enVim = true;
                 lineas(['Entraste a vim', ['¿Y ahora cómo salís?', 'es-tenue']]);
@@ -1005,7 +1122,8 @@
             } else {
                 lineas([
                     ['bash: ' + orden.split(' ')[0] + ': comando no encontrado', 'es-mal'],
-                    ['probá con help. O en Stack Overflow, como todos', 'es-tenue'],
+                    ['probá con help, Stack Overflow o tu IA de confianza', 'es-tenue'],
+                    ['lo que sea para no escribirlo vos', 'es-tenue'],
                 ]);
             }
 

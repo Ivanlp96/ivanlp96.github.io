@@ -353,6 +353,14 @@ button {
     box-shadow: 0 0 20px var(--brillo);
 }
 
+/* En pantallas angostas se esconde para no tapar la línea de comentario pegada abajo */
+@media (max-width: 1180px) {
+    .arriba.es-corrido {
+        opacity: 0;
+        pointer-events: none;
+    }
+}
+
 /* 4. Secciones ------------------------------------------------------------ */
 
 /* Menú */
@@ -1017,6 +1025,94 @@ html:not(.js) .consola__atajos {
     display: none;
 }
 
+/* deploy --viernes: la página se sacude, se cae a pedazos y aparece el error de siempre */
+.es-caido main {
+    animation: sismo .22s linear 6;
+}
+
+@keyframes sismo {
+    25% { transform: translate(-6px, 3px) rotate(-.4deg); }
+    75% { transform: translate(6px, -3px) rotate(.4deg); }
+}
+
+.caida {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: #fff;
+    color: #111;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s, background-color .3s;
+}
+
+.caida.es-visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* La pantalla blanca del servidor, tal cual */
+.caida__error {
+    width: 100%;
+    text-align: center;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+.caida__error h1 {
+    font-size: clamp(26px, 5vw, 40px);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.caida__error hr {
+    margin: 14px 0;
+    border: 0;
+    border-top: 1px solid #999;
+}
+
+.caida__error p {
+    font-size: 17px;
+}
+
+/* Después, el registro del rescate */
+.caida__log {
+    display: none;
+    width: min(560px, 100%);
+    color: #cfc8d2;
+    font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, Menlo, monospace;
+    font-size: 14px;
+    line-height: 28px;
+    text-align: left;
+}
+
+.caida__log p {
+    overflow-wrap: anywhere;
+    animation: linea .25s var(--suave) both;
+}
+
+.caida__log .es-mal {
+    color: #ff8f85;
+}
+
+.caida__log .es-bien {
+    color: #6fdc8c;
+}
+
+.caida.es-log {
+    background: #0d0a0f;
+}
+
+.caida.es-log .caida__error {
+    display: none;
+}
+
+.caida.es-log .caida__log {
+    display: block;
+}
+
 /* El bicho que cruza la pantalla: se lo puede aplastar */
 .bicho {
     position: fixed;
@@ -1167,6 +1263,8 @@ html:not(.js) .consola__atajos {
     color: #ece6ee;
     text-align: left;
     overflow: hidden;
+    /* clip recorta igual pero deja que el pie se pegue a la pantalla */
+    overflow: clip;
 }
 
 .stack__tabs {
@@ -1303,10 +1401,17 @@ html:not(.js) .consola__atajos {
     animation: parpadeo 1s steps(1) infinite;
 }
 
+/* La línea de comentario se queda pegada al borde de abajo de la pantalla
+   mientras se recorre la ficha, así el chiste se ve sin tener que bajar */
 .niveles__nota {
     grid-column: 1 / -1;
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
     padding: 12px 28px;
     border-top: 1px solid var(--linea);
+    border-radius: 0 0 15px 15px;
+    background: var(--tarjeta);
     color: var(--tenue);
 }
 
@@ -1349,6 +1454,9 @@ html:not(.js) .consola__atajos {
 
 /* Pie del panel de herramientas: comentario y botones de juego */
 .stack__pie {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -2224,6 +2332,7 @@ html:not(.js) .consola__atajos {
     }
 
     .stack__pie .nota-codigo {
+        flex-basis: 100%;
         min-height: 40px;
     }
 
