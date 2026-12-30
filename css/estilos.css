@@ -28,6 +28,7 @@
     --sobre-logo: #1e181f;
     --linea: rgba(255, 255, 255, .12);
     --apagado: rgba(255, 255, 255, .2);
+    --realce: rgba(255, 255, 255, .05);
     --fondo-inicio: linear-gradient(to top, rgba(30, 35, 38, .8), rgba(30, 35, 38, .93)), url(https://media.giphy.com/media/26tn33aiTi1jkl6H6/giphy.gif);
     --fondo-contacto: linear-gradient(rgba(30, 24, 31, .78), rgba(30, 24, 31, .88)), url(https://media.giphy.com/media/3o7ZerdezTT72sWC1W/giphy.gif);
 }
@@ -47,6 +48,7 @@
     --sobre-logo: #2a1a05;
     --linea: rgba(65, 19, 55, .16);
     --apagado: rgba(65, 19, 55, .22);
+    --realce: rgba(65, 19, 55, .05);
     --fondo-inicio: linear-gradient(to top, rgba(189, 196, 201, .86), rgba(243, 225, 238, .92)), url(https://media.giphy.com/media/26tn33aiTi1jkl6H6/giphy.gif);
     --fondo-contacto: linear-gradient(rgba(251, 246, 250, .84), rgba(241, 231, 239, .92)), url(https://media.giphy.com/media/3o7ZerdezTT72sWC1W/giphy.gif);
 }
@@ -477,32 +479,77 @@ button {
     transition: transform .4s var(--suave);
 }
 
-/* Marco cuadrado de puntas redondeadas: entra la cara completa sin recortarla */
+/* Foto entera, sin recortar la cara: marco inclinado sobre una placa naranja que late */
 .contenedor-img {
     position: relative;
     width: 168px;
-    height: 196px;
-    margin: 0 auto;
+    margin: 4px auto 0;
 }
 
-.contenedor-img img {
+.contenedor-img::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    background: var(--logo);
+    transform: rotate(6deg);
+    animation: latir 3.2s ease-in-out infinite;
+    transition: transform .6s var(--suave);
+}
+
+.foto {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border: 4px solid var(--tarjeta);
+    border-radius: 24px;
+    overflow: hidden;
+    background: var(--circulo);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, .4);
+    transform: rotate(-3deg);
+    transition: transform .6s var(--suave);
+}
+
+.foto img {
     width: 100%;
     height: 100%;
-    border: 6px solid var(--logo);
-    border-radius: 28px;
     object-fit: cover;
-    object-position: 50% 30%;
-    animation: latir 3.2s ease-in-out infinite;
-    transition: transform .5s var(--suave);
 }
 
-.contenedor-img:hover img {
-    transform: scale(1.05) rotate(-2deg);
+/* Al pasar el mouse se endereza */
+.contenedor-img:hover::before {
+    transform: rotate(0deg);
+}
+
+.contenedor-img:hover .foto {
+    transform: rotate(0deg) scale(1.03);
+}
+
+.foto__lugar {
+    position: absolute;
+    left: 50%;
+    bottom: -13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 13px;
+    border: 1px solid var(--logo);
+    border-radius: 999px;
+    background: #1e181f;
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 500;
+    white-space: nowrap;
+    transform: translateX(-50%);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, .35);
+}
+
+.foto__lugar i {
+    color: #ffa502;
 }
 
 @keyframes latir {
     0%, 100% { box-shadow: 0 0 14px var(--brillo); }
-    50% { box-shadow: 0 0 32px var(--brillo); }
+    50% { box-shadow: 0 0 34px var(--brillo); }
 }
 
 .inicio h1 {
@@ -697,166 +744,214 @@ button {
     padding: 70px 20px;
 }
 
-.habilidades .fila {
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 28px;
-    max-width: 1040px;
-    margin: 0 auto;
-}
-
-.habilidades .col {
-    flex: 1 1 0;
-    min-width: 0;
-    padding: 26px 24px 14px;
-    border: 1px solid var(--linea);
-    border-radius: 22px;
-    background: var(--tarjeta);
-    box-shadow: 0 14px 34px rgba(0, 0, 0, .22);
-}
-
-.habilidades .col--ancha {
-    flex-grow: 1.6;
-}
-
-.lista-hab {
+/* Niveles: una sola ficha, todo alineado en columnas. El color lo ponen los logos y las estrellas */
+.niveles {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: 28px;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-
-.lista-hab--una {
-    grid-template-columns: 1fr;
-}
-
-.lista-hab .habilidad:nth-last-child(-n+2),
-.lista-hab--una .habilidad:last-child {
-    border-bottom: 0;
-}
-
-.lista-hab--una .habilidad:nth-last-child(2) {
-    border-bottom: 1px solid var(--linea);
-}
-
-.habilidades .col h3 {
-    font-family: var(--fuente-titulo);
-    font-size: 24px;
-    text-align: center;
-    margin-bottom: 18px;
-}
-
-.habilidad {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 9px 0;
-    border-bottom: 1px solid var(--linea);
-    font-weight: 600;
-}
-
-.habilidad > span {
-    flex: 1;
-    min-width: 0;
+    grid-template-columns: 2fr 1fr;
+    border: 1px solid var(--linea);
+    border-radius: 16px;
+    background: var(--tarjeta);
     text-align: left;
 }
 
-.habilidad__logo {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background: var(--circulo);
-    color: var(--c, var(--logo));
-    font-size: 17px;
-    transition: transform .35s var(--suave), box-shadow .35s;
+.niveles__grupo {
+    padding: 24px 28px 20px;
 }
 
-.habilidad:hover .habilidad__logo {
-    transform: scale(1.18) rotate(-8deg);
-    box-shadow: 0 0 14px var(--brillo);
+.niveles__grupo + .niveles__grupo {
+    border-left: 1px solid var(--linea);
+}
+
+.niveles__grupo h3 {
+    margin-bottom: 12px;
+    font-family: var(--fuente-titulo);
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.niveles__lista {
+    display: grid;
+    grid-auto-rows: 40px;
+    list-style: none;
+}
+
+/* Las técnicas van en dos columnas que se leen de arriba hacia abajo */
+.niveles__lista--doble {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(7, 40px);
+    grid-auto-flow: column;
+    column-gap: 40px;
+}
+
+.nivel {
+    display: grid;
+    grid-template-columns: 20px 1fr auto;
+    align-items: center;
+    column-gap: 12px;
+    margin: 0 -8px;
+    padding: 0 8px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    transition: background-color .15s;
+}
+
+.nivel--sin-logo {
+    grid-template-columns: 1fr auto;
+}
+
+.nivel:hover {
+    background: var(--realce);
+}
+
+.nivel img,
+.nivel i {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+.nivel i {
+    display: grid;
+    place-items: center;
+    color: var(--logo);
+    font-size: 15px;
 }
 
 .estrellas {
-    flex: none;
     display: inline-flex;
-    gap: 3px;
-    font-size: 15px;
+    gap: 2px;
+    font-size: 13px;
     color: var(--apagado);
-    transition: transform .3s;
-}
-
-.habilidad:hover .estrellas {
-    transform: scale(1.1);
 }
 
 .estrellas .encendida {
     color: var(--logo);
-    text-shadow: 0 0 10px var(--brillo);
 }
 
-.grupo-titulo {
-    margin: 30px 0 14px;
+/* Herramientas: un solo panel oscuro (en los dos temas, para que los logos se lean igual),
+   con pestañas como las de un editor y los logos agrupados por fila */
+.stack {
+    margin-top: 24px;
+    border: 1px solid rgba(255, 255, 255, .09);
+    border-radius: 16px;
+    background: #17121a;
+    color: #ece6ee;
+    text-align: left;
+    overflow: hidden;
+}
+
+.stack__tabs {
+    display: flex;
+    overflow-x: auto;
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+    background: #100c12;
+    scrollbar-width: none;
+}
+
+.stack__tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.stack__tab {
+    flex: none;
+    height: 44px;
+    padding: 0 20px;
+    border-right: 1px solid rgba(255, 255, 255, .06);
+    color: #a79fab;
     font-size: 14px;
-    font-weight: 600;
-    text-align: center;
-    color: var(--tenue);
+    white-space: nowrap;
+    transition: color .15s, background-color .15s;
 }
 
-/* Logos en círculo con brillo naranja */
-.container-buttons {
+.stack__tab:hover {
+    color: #fff;
+}
+
+.stack__tab.es-activo {
+    background: #17121a;
+    box-shadow: inset 0 2px 0 #ffa502;
+    color: #fff;
+    font-weight: 500;
+}
+
+.stack__cuerpo {
+    padding: 4px 20px 8px;
+}
+
+.stack__grupo {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    align-items: start;
+    padding: 16px 0;
+    transition: opacity .3s var(--suave);
+}
+
+.stack__grupo + .stack__grupo {
+    border-top: 1px solid rgba(255, 255, 255, .07);
+}
+
+/* Al elegir una pestaña las demás filas se apagan, sin mover la página */
+.stack__grupo.es-tenue {
+    opacity: .22;
+}
+
+.stack__grupo h4 {
+    padding-top: 14px;
+    color: #a79fab;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 20px;
+}
+
+.stack__grupo ul {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 18px 16px;
+    gap: 4px;
+    list-style: none;
 }
 
-.logo-tec {
+.tec {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 8px;
     width: 84px;
-    font-size: 13px;
-    color: var(--tenue);
+    padding: 8px 0;
+    border-radius: 10px;
+    color: #cfc8d2;
+    font-size: 12px;
+    line-height: 16px;
+    text-align: center;
+    transition: background-color .15s, color .15s;
 }
 
-.logo-tec i {
-    position: relative;
+.tec img,
+.tec i {
+    width: 32px;
+    height: 32px;
+    transition: transform .2s var(--suave);
+}
+
+.tec img {
+    object-fit: contain;
+}
+
+.tec i {
     display: grid;
     place-items: center;
-    width: 70px;
-    height: 70px;
-    border-radius: 50%;
-    background: var(--circulo);
-    color: var(--c, #fff);
-    font-size: 34px;
-    box-shadow: 2px 2px 10px rgba(0, 0, 0, .6);
-    transition: transform .35s var(--suave), box-shadow .35s;
+    color: #ffa502;
+    font-size: 26px;
 }
 
-.logo-tec:hover i {
-    transform: scale(1.14) rotate(-6deg);
-    box-shadow: 0 0 18px var(--brillo), 0 0 0 2px var(--logo);
+.tec:hover {
+    background: rgba(255, 255, 255, .06);
+    color: #fff;
 }
 
-.logo-tec:hover {
-    color: var(--texto);
-}
-
-/* Los que filtran proyectos llevan aro naranja */
-button.logo-tec i {
-    box-shadow: 0 0 0 2px var(--logo), 2px 2px 10px rgba(0, 0, 0, .6);
-}
-
-button.logo-tec {
-    color: var(--texto);
-    font-weight: 600;
+.tec:hover img,
+.tec:hover i {
+    transform: translateY(-2px);
 }
 
 /* Proyectos */
@@ -1256,27 +1351,26 @@ button.logo-tec {
     transform: none;
 }
 
-/* Los logos saltan de a uno */
-.js .container-buttons.aparecer li {
+/* Los logos entran de a uno, con un desfase corto */
+.js .stack.aparecer .tec {
     opacity: 0;
-    transform: scale(.4);
+    transform: translateY(8px);
 }
 
-.js .container-buttons.es-visible li {
+.js .stack.es-visible .tec {
     opacity: 1;
     transform: none;
-    transition: opacity .45s var(--suave), transform .45s cubic-bezier(.3, 1.6, .5, 1);
-    transition-delay: calc(var(--n, 0) * 55ms);
+    transition: opacity .4s var(--suave) calc(var(--n, 0) * 12ms), transform .4s var(--suave) calc(var(--n, 0) * 12ms), background-color .15s, color .15s;
 }
 
 /* Las estrellas se encienden de a una */
 .es-visible .estrellas .encendida {
-    animation: estrella .5s cubic-bezier(.3, 1.8, .5, 1) both;
-    animation-delay: calc(var(--n, 0) * 110ms + 200ms);
+    animation: estrella .35s var(--suave) both;
+    animation-delay: calc(var(--n, 0) * 60ms + 150ms);
 }
 
 @keyframes estrella {
-    from { transform: scale(0) rotate(-90deg); opacity: 0; }
+    from { transform: scale(.5); opacity: 0; }
 }
 
 .proyecto.es-entrando {
@@ -1305,18 +1399,6 @@ button.logo-tec {
 }
 
 /* 6. Responsive ----------------------------------------------------------- */
-
-/* Las dos tarjetas de habilidades se apilan antes que el resto */
-@media screen and (max-width: 1100px) {
-    .habilidades .fila {
-        display: block;
-        max-width: 640px;
-    }
-
-    .habilidades .col + .col {
-        margin-top: 24px;
-    }
-}
 
 @media screen and (max-width: 980px) {
     #nav {
@@ -1398,26 +1480,46 @@ button.logo-tec {
         font-size: 13px;
     }
 
-    .habilidades .col {
-        padding: 22px 18px 14px;
-    }
-
-    .lista-hab {
+    .niveles {
         grid-template-columns: 1fr;
     }
 
-    .lista-hab .habilidad:nth-last-child(2) {
-        border-bottom: 1px solid var(--linea);
+    .niveles__grupo {
+        padding: 20px 20px 12px;
     }
 
-    .logo-tec {
-        width: 72px;
+    .niveles__grupo + .niveles__grupo {
+        border-left: 0;
+        border-top: 1px solid var(--linea);
     }
 
-    .logo-tec i {
-        width: 60px;
-        height: 60px;
-        font-size: 29px;
+    .niveles__lista--doble {
+        grid-template-columns: 1fr;
+        grid-template-rows: none;
+        grid-auto-flow: row;
+    }
+
+    .stack__cuerpo {
+        padding: 4px 12px 8px;
+    }
+
+    .stack__grupo {
+        grid-template-columns: 1fr;
+        padding: 12px 0;
+    }
+
+    .stack__grupo h4 {
+        padding: 0 0 4px 4px;
+    }
+
+    .stack__grupo ul {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .tec {
+        width: auto;
+        font-size: 11.5px;
     }
 
     .proyectos {

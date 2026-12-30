@@ -259,10 +259,28 @@
         }
     });
 
-    /* ---------- Los logos aparecen de a uno ---------- */
+    /* ---------- Herramientas: entran de a una y cada pestaña resalta su fila ---------- */
 
-    $$('.container-buttons').forEach((lista) => {
-        $$('li', lista).forEach((item, indice) => item.style.setProperty('--n', indice));
+    const pestanas = $$('.stack__tab');
+    const gruposTec = $$('.stack__grupo');
+
+    $$('.stack .tec').forEach((ficha, indice) => ficha.style.setProperty('--n', indice));
+
+    pestanas.forEach((pestana) => {
+        pestana.addEventListener('click', () => {
+            const grupo = pestana.dataset.grupo;
+
+            pestanas.forEach((otra) => {
+                otra.classList.toggle('es-activo', otra === pestana);
+                otra.setAttribute('aria-pressed', String(otra === pestana));
+            });
+
+            gruposTec.forEach((fila) => {
+                const elegida = fila.dataset.grupo === grupo;
+                fila.classList.toggle('es-tenue', grupo !== 'todas' && !elegida);
+                if (elegida) fila.scrollIntoView({ behavior: menosMovimiento ? 'auto' : 'smooth', block: 'nearest' });
+            });
+        });
     });
 
     /* ---------- Filtro de proyectos ---------- */
@@ -309,16 +327,6 @@
 
     tarjetas.forEach((tarjeta) => {
         tarjeta.addEventListener('animationend', () => tarjeta.classList.remove('es-entrando'));
-    });
-
-    /* Desde la sección Tecnologías: filtra y lleva a los proyectos */
-    $$('[data-ir-filtro]').forEach((boton) => {
-        boton.setAttribute('title', 'Ver en qué usé ' + (boton.dataset.nombre || boton.textContent.trim()));
-        boton.addEventListener('click', () => {
-            filtrar(boton.dataset.irFiltro);
-            const destino = $('#proyectos');
-            if (destino) destino.scrollIntoView({ behavior: menosMovimiento ? 'auto' : 'smooth' });
-        });
     });
 
     /* ---------- Copiar el correo ---------- */

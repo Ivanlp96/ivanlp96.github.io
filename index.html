@@ -83,7 +83,10 @@
         <section id="inicio" class="inicio">
             <div class="contenido-banner" id="tarjeta">
                 <div class="contenedor-img entrada" style="--i:0">
-                    <img src="img/ivan.jpg" alt="Foto de Ivan Riquelme" width="710" height="887">
+                    <div class="foto">
+                        <img src="img/ivan.jpg" alt="Foto de Ivan Riquelme" width="710" height="887">
+                    </div>
+                    <span class="foto__lugar"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Corrientes, AR</span>
                 </div>
                 <h1 class="entrada" style="--i:1">Ivan Riquelme</h1>
                 <h2 class="entrada" style="--i:2">Desarrollador Full Stack</h2>
@@ -183,99 +186,148 @@
             <div class="contenido-seccion">
                 <h2 class="titulo aparecer">Habilidades</h2>
 
-                <div class="fila">
-                    <!-- Técnicas -->
-                    <div class="col col--ancha aparecer">
+                <div class="niveles aparecer">
+                    <div class="niveles__grupo">
                         <h3>Habilidades técnicas</h3>
-                        <ul class="lista-hab">
-                            <li class="habilidad"><i class="habilidad__logo devicon-php-plain" style="--c:#8892be" aria-hidden="true"></i><span>PHP</span><div class="estrellas" data-nivel="5"></div></li>
-                            <li class="habilidad"><i class="habilidad__logo devicon-laravel-original" style="--c:#ff2d20" aria-hidden="true"></i><span>Laravel</span><div class="estrellas" data-nivel="5"></div></li>
-                            <li class="habilidad"><i class="habilidad__logo devicon-microsoftsqlserver-plain" style="--c:#e8554a" aria-hidden="true"></i><span>SQL Server</span><div class="estrellas" data-nivel="5"></div></li>
-                            <li class="habilidad"><i class="habilidad__logo devicon-livewire-plain" style="--c:#fb70a9" aria-hidden="true"></i><span>Livewire</span><div class="estrellas" data-nivel="5"></div></li>
-                            <li class="habilidad"><i class="habilidad__logo devicon-javascript-plain" style="--c:#f7df1e" aria-hidden="true"></i><span>JavaScript</span><div class="estrellas" data-nivel="4"></div></li>
-                            <li class="habilidad"><i class="habilidad__logo devicon-html5-plain" style="--c:#e44d26" aria-hidden="true"></i><span>HTML &amp; CSS</span><div class="estrellas" data-nivel="4"></div></li>
-                            <li class="habilidad"><i class="habilidad__logo devicon-tailwindcss-original" style="--c:#38bdf8" aria-hidden="true"></i><span>Tailwind</span><div class="estrellas" data-nivel="4"></div></li>
-                            <li class="habilidad"><i class="habilidad__logo devicon-vuejs-plain" style="--c:#42b883" aria-hidden="true"></i><span>Vue</span><div class="estrellas" data-nivel="4"></div></li>
-                            <li class="habilidad"><i class="habilidad__logo fa-solid fa-robot" style="--c:#ffa502" aria-hidden="true"></i><span>IA y agentes</span><div class="estrellas" data-nivel="4"></div></li>
-                            <li class="habilidad"><i class="habilidad__logo devicon-postgresql-plain" style="--c:#6ba4e7" aria-hidden="true"></i><span>PostgreSQL</span><div class="estrellas" data-nivel="4"></div></li>
-                            <li class="habilidad"><i class="habilidad__logo devicon-git-plain" style="--c:#f05033" aria-hidden="true"></i><span>Git</span><div class="estrellas" data-nivel="4"></div></li>
-                            <li class="habilidad"><i class="habilidad__logo devicon-docker-plain" style="--c:#2496ed" aria-hidden="true"></i><span>Docker</span><div class="estrellas" data-nivel="4"></div></li>
-                            <li class="habilidad"><i class="habilidad__logo devicon-typescript-plain" style="--c:#4c9be8" aria-hidden="true"></i><span>TypeScript</span><div class="estrellas" data-nivel="3"></div></li>
-                            <li class="habilidad"><i class="habilidad__logo devicon-python-plain" style="--c:#ffd43b" aria-hidden="true"></i><span>Python</span><div class="estrellas" data-nivel="3"></div></li>
+                        <ul class="niveles__lista niveles__lista--doble">
+                            <li class="nivel"><img src="img/tec/php.svg" alt="" width="20" height="20"><span>PHP</span><div class="estrellas" data-nivel="5"></div></li>
+                            <li class="nivel"><img src="img/tec/laravel.svg" alt="" width="20" height="20"><span>Laravel</span><div class="estrellas" data-nivel="5"></div></li>
+                            <li class="nivel"><img src="img/tec/sqlserver.svg" alt="" width="20" height="20"><span>SQL Server</span><div class="estrellas" data-nivel="5"></div></li>
+                            <li class="nivel"><img src="img/tec/livewire.svg" alt="" width="20" height="20"><span>Livewire</span><div class="estrellas" data-nivel="5"></div></li>
+                            <li class="nivel"><img src="img/tec/javascript.svg" alt="" width="20" height="20"><span>JavaScript</span><div class="estrellas" data-nivel="4"></div></li>
+                            <li class="nivel"><img src="img/tec/html5.svg" alt="" width="20" height="20"><span>HTML &amp; CSS</span><div class="estrellas" data-nivel="4"></div></li>
+                            <li class="nivel"><img src="img/tec/tailwind.svg" alt="" width="20" height="20"><span>Tailwind</span><div class="estrellas" data-nivel="4"></div></li>
+                            <li class="nivel"><img src="img/tec/vue.svg" alt="" width="20" height="20"><span>Vue</span><div class="estrellas" data-nivel="4"></div></li>
+                            <li class="nivel"><i class="fa-solid fa-robot" aria-hidden="true"></i><span>IA y agentes</span><div class="estrellas" data-nivel="4"></div></li>
+                            <li class="nivel"><img src="img/tec/postgresql.svg" alt="" width="20" height="20"><span>PostgreSQL</span><div class="estrellas" data-nivel="4"></div></li>
+                            <li class="nivel"><img src="img/tec/git.svg" alt="" width="20" height="20"><span>Git</span><div class="estrellas" data-nivel="4"></div></li>
+                            <li class="nivel"><img src="img/tec/docker.svg" alt="" width="20" height="20"><span>Docker</span><div class="estrellas" data-nivel="4"></div></li>
+                            <li class="nivel"><img src="img/tec/typescript.svg" alt="" width="20" height="20"><span>TypeScript</span><div class="estrellas" data-nivel="3"></div></li>
+                            <li class="nivel"><img src="img/tec/python.svg" alt="" width="20" height="20"><span>Python</span><div class="estrellas" data-nivel="3"></div></li>
                         </ul>
                     </div>
-                    <!-- Profesionales -->
-                    <div class="col aparecer" style="--d:.1s">
+                    <div class="niveles__grupo">
                         <h3>Habilidades profesionales</h3>
-                        <ul class="lista-hab lista-hab--una">
-                            <li class="habilidad"><i class="habilidad__logo fa-solid fa-comments" aria-hidden="true"></i><span>Comunicación</span><div class="estrellas" data-nivel="5"></div></li>
-                            <li class="habilidad"><i class="habilidad__logo fa-solid fa-people-group" aria-hidden="true"></i><span>Trabajo en equipo</span><div class="estrellas" data-nivel="5"></div></li>
-                            <li class="habilidad"><i class="habilidad__logo fa-solid fa-puzzle-piece" aria-hidden="true"></i><span>Resolver problemas</span><div class="estrellas" data-nivel="5"></div></li>
-                            <li class="habilidad"><i class="habilidad__logo fa-solid fa-graduation-cap" aria-hidden="true"></i><span>Autodidacta</span><div class="estrellas" data-nivel="5"></div></li>
-                            <li class="habilidad"><i class="habilidad__logo fa-solid fa-lightbulb" aria-hidden="true"></i><span>Creatividad</span><div class="estrellas" data-nivel="5"></div></li>
-                            <li class="habilidad"><i class="habilidad__logo fa-solid fa-fire" aria-hidden="true"></i><span>Dedicación</span><div class="estrellas" data-nivel="5"></div></li>
+                        <ul class="niveles__lista">
+                            <li class="nivel nivel--sin-logo"><span>Comunicación</span><div class="estrellas" data-nivel="5"></div></li>
+                            <li class="nivel nivel--sin-logo"><span>Trabajo en equipo</span><div class="estrellas" data-nivel="5"></div></li>
+                            <li class="nivel nivel--sin-logo"><span>Resolver problemas</span><div class="estrellas" data-nivel="5"></div></li>
+                            <li class="nivel nivel--sin-logo"><span>Autodidacta</span><div class="estrellas" data-nivel="5"></div></li>
+                            <li class="nivel nivel--sin-logo"><span>Creatividad</span><div class="estrellas" data-nivel="5"></div></li>
+                            <li class="nivel nivel--sin-logo"><span>Dedicación</span><div class="estrellas" data-nivel="5"></div></li>
                         </ul>
                     </div>
                 </div>
 
                 <h3 class="subtitulo aparecer">Herramientas que utilizo</h3>
-                <p class="ayuda ayuda--centro aparecer">Tocá un logo con aro naranja para ver en qué lo usé.</p>
-                <h4 class="grupo-titulo aparecer">Inteligencia artificial</h4>
-                <ul class="container-buttons aparecer">
-                    <li><button type="button" class="logo-tec" style="--c:#ffa502" data-ir-filtro="ia" data-nombre="Agentes"><i class="fa-solid fa-robot" aria-hidden="true"></i><span>Agentes</span></button></li>
-                    <li><button type="button" class="logo-tec" style="--c:#ffa502" data-ir-filtro="ia" data-nombre="Orquestadores"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i><span>Orquestadores</span></button></li>
-                    <li><button type="button" class="logo-tec" style="--c:#ffa502" data-ir-filtro="ia" data-nombre="Servidores MCP"><i class="fa-solid fa-plug" aria-hidden="true"></i><span>Servidores MCP</span></button></li>
-                    <li><span class="logo-tec" style="--c:#74d3ae"><i class="fa-solid fa-brain" aria-hidden="true"></i><span>OpenAI</span></span></li>
-                    <li><span class="logo-tec" style="--c:#7aa7ff"><i class="fa-solid fa-gem" aria-hidden="true"></i><span>Gemini</span></span></li>
-                    <li><span class="logo-tec" style="--c:#e8a27c"><i class="fa-solid fa-terminal" aria-hidden="true"></i><span>Claude Code</span></span></li>
-                    <li><span class="logo-tec" style="--c:#e6e6e6"><i class="fa-solid fa-code" aria-hidden="true"></i><span>Codex</span></span></li>
-                    <li><span class="logo-tec" style="--c:#c9a36b"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><span>OCR</span></span></li>
-                </ul>
-                <h4 class="grupo-titulo aparecer">Lenguajes</h4>
-                <ul class="container-buttons aparecer">
-                    <li><span class="logo-tec" style="--c:#8892be"><i class="devicon-php-plain" aria-hidden="true"></i><span>PHP</span></span></li>
-                    <li><span class="logo-tec" style="--c:#f7df1e"><i class="devicon-javascript-plain" aria-hidden="true"></i><span>JavaScript</span></span></li>
-                    <li><button type="button" class="logo-tec" style="--c:#4c9be8" data-ir-filtro="typescript" data-nombre="TypeScript"><i class="devicon-typescript-plain" aria-hidden="true"></i><span>TypeScript</span></button></li>
-                    <li><span class="logo-tec" style="--c:#ffd43b"><i class="devicon-python-plain" aria-hidden="true"></i><span>Python</span></span></li>
-                    <li><span class="logo-tec" style="--c:#f89820"><i class="devicon-java-plain" aria-hidden="true"></i><span>Java</span></span></li>
-                    <li><span class="logo-tec" style="--c:#a179dc"><i class="devicon-csharp-plain" aria-hidden="true"></i><span>C#</span></span></li>
-                    <li><span class="logo-tec" style="--c:#659ad2"><i class="devicon-cplusplus-plain" aria-hidden="true"></i><span>C++</span></span></li>
-                    <li><span class="logo-tec" style="--c:#e44d26"><i class="devicon-html5-plain" aria-hidden="true"></i><span>HTML5</span></span></li>
-                    <li><span class="logo-tec" style="--c:#3c99dc"><i class="devicon-css3-plain" aria-hidden="true"></i><span>CSS3</span></span></li>
-                </ul>
-                <h4 class="grupo-titulo aparecer">Frameworks</h4>
-                <ul class="container-buttons aparecer">
-                    <li><button type="button" class="logo-tec" style="--c:#ff2d20" data-ir-filtro="laravel" data-nombre="Laravel"><i class="devicon-laravel-original" aria-hidden="true"></i><span>Laravel</span></button></li>
-                    <li><button type="button" class="logo-tec" style="--c:#fb70a9" data-ir-filtro="livewire" data-nombre="Livewire"><i class="devicon-livewire-plain" aria-hidden="true"></i><span>Livewire</span></button></li>
-                    <li><button type="button" class="logo-tec" style="--c:#42b883" data-ir-filtro="vue" data-nombre="Vue"><i class="devicon-vuejs-plain" aria-hidden="true"></i><span>Vue</span></button></li>
-                    <li><button type="button" class="logo-tec" style="--c:#8bc0d0" data-ir-filtro="alpine" data-nombre="Alpine.js"><i class="devicon-alpinejs-original" aria-hidden="true"></i><span>Alpine.js</span></button></li>
-                    <li><span class="logo-tec" style="--c:#38bdf8"><i class="devicon-tailwindcss-original" aria-hidden="true"></i><span>Tailwind</span></span></li>
-                    <li><span class="logo-tec" style="--c:#9461fb"><i class="devicon-bootstrap-plain" aria-hidden="true"></i><span>Bootstrap</span></span></li>
-                    <li><span class="logo-tec" style="--c:#e0234e"><i class="devicon-nestjs-original" aria-hidden="true"></i><span>NestJS</span></span></li>
-                    <li><span class="logo-tec" style="--c:#ee4323"><i class="devicon-codeigniter-plain" aria-hidden="true"></i><span>CodeIgniter</span></span></li>
-                </ul>
-                <h4 class="grupo-titulo aparecer">Bases de datos e infraestructura</h4>
-                <ul class="container-buttons aparecer">
-                    <li><button type="button" class="logo-tec" style="--c:#e8554a" data-ir-filtro="sqlserver" data-nombre="SQL Server"><i class="devicon-microsoftsqlserver-plain" aria-hidden="true"></i><span>SQL Server</span></button></li>
-                    <li><button type="button" class="logo-tec" style="--c:#6ba4e7" data-ir-filtro="postgres" data-nombre="PostgreSQL"><i class="devicon-postgresql-plain" aria-hidden="true"></i><span>PostgreSQL</span></button></li>
-                    <li><button type="button" class="logo-tec" style="--c:#2496ed" data-ir-filtro="docker" data-nombre="Docker"><i class="devicon-docker-plain" aria-hidden="true"></i><span>Docker</span></button></li>
-                    <li><span class="logo-tec" style="--c:#f2c744"><i class="devicon-linux-plain" aria-hidden="true"></i><span>Linux</span></span></li>
-                    <li><span class="logo-tec" style="--c:#22b455"><i class="devicon-nginx-original" aria-hidden="true"></i><span>Nginx</span></span></li>
-                    <li><span class="logo-tec" style="--c:#ff9900"><i class="devicon-amazonwebservices-plain-wordmark" aria-hidden="true"></i><span>AWS</span></span></li>
-                    <li><span class="logo-tec" style="--c:#e6e6e6"><i class="devicon-railway-original" aria-hidden="true"></i><span>Railway</span></span></li>
-                </ul>
-                <h4 class="grupo-titulo aparecer">Herramientas</h4>
-                <ul class="container-buttons aparecer">
-                    <li><span class="logo-tec" style="--c:#f05033"><i class="devicon-git-plain" aria-hidden="true"></i><span>Git</span></span></li>
-                    <li><span class="logo-tec" style="--c:#e6e6e6"><i class="devicon-github-original" aria-hidden="true"></i><span>GitHub</span></span></li>
-                    <li><span class="logo-tec" style="--c:#c9a36b"><i class="devicon-composer-line" aria-hidden="true"></i><span>Composer</span></span></li>
-                    <li><span class="logo-tec" style="--c:#b07cff"><i class="devicon-vitejs-plain" aria-hidden="true"></i><span>Vite</span></span></li>
-                    <li><span class="logo-tec" style="--c:#e0453a"><i class="devicon-npm-original-wordmark" aria-hidden="true"></i><span>npm</span></span></li>
-                    <li><span class="logo-tec" style="--c:#3ea6f2"><i class="devicon-vscode-plain" aria-hidden="true"></i><span>VS Code</span></span></li>
-                    <li><span class="logo-tec" style="--c:#5391fe"><i class="devicon-powershell-plain" aria-hidden="true"></i><span>PowerShell</span></span></li>
-                    <li><span class="logo-tec" style="--c:#b29ddb"><i class="devicon-sentry-original" aria-hidden="true"></i><span>Sentry</span></span></li>
-                    <li><span class="logo-tec" style="--c:#45ba4b"><i class="devicon-playwright-plain" aria-hidden="true"></i><span>Playwright</span></span></li>
-                </ul>
+                <div class="stack aparecer">
+                    <div class="stack__tabs" role="group" aria-label="Resaltar una categoría de herramientas">
+                        <button type="button" class="stack__tab es-activo" data-grupo="todas" aria-pressed="true">Todas</button>
+                        <button type="button" class="stack__tab" data-grupo="ia" aria-pressed="false">IA</button>
+                        <button type="button" class="stack__tab" data-grupo="lenguajes" aria-pressed="false">Lenguajes</button>
+                        <button type="button" class="stack__tab" data-grupo="backend" aria-pressed="false">Backend</button>
+                        <button type="button" class="stack__tab" data-grupo="frontend" aria-pressed="false">Frontend</button>
+                        <button type="button" class="stack__tab" data-grupo="datos" aria-pressed="false">Bases de datos</button>
+                        <button type="button" class="stack__tab" data-grupo="infra" aria-pressed="false">Infraestructura</button>
+                        <button type="button" class="stack__tab" data-grupo="herramientas" aria-pressed="false">Herramientas</button>
+                    </div>
+                    <div class="stack__cuerpo">
+                        <div class="stack__grupo" data-grupo="ia">
+                            <h4>IA</h4>
+                            <ul>
+                                <li class="tec"><i class="fa-solid fa-robot" aria-hidden="true"></i><span>Agentes</span></li>
+                                <li class="tec"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i><span>Orquestadores</span></li>
+                                <li class="tec"><img src="img/tec/modelcontextprotocol.svg" alt="" width="32" height="32" loading="lazy"><span>Servidores MCP</span></li>
+                                <li class="tec"><img src="img/tec/openai.svg" alt="" width="32" height="32" loading="lazy"><span>OpenAI</span></li>
+                                <li class="tec"><img src="img/tec/googlegemini.svg" alt="" width="32" height="32" loading="lazy"><span>Gemini</span></li>
+                                <li class="tec"><img src="img/tec/claude.svg" alt="" width="32" height="32" loading="lazy"><span>Claude Code</span></li>
+                                <li class="tec"><i class="fa-solid fa-terminal" aria-hidden="true"></i><span>Codex</span></li>
+                                <li class="tec"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><span>OCR</span></li>
+                            </ul>
+                        </div>
+                        <div class="stack__grupo" data-grupo="lenguajes">
+                            <h4>Lenguajes</h4>
+                            <ul>
+                                <li class="tec"><img src="img/tec/php.svg" alt="" width="32" height="32" loading="lazy"><span>PHP</span></li>
+                                <li class="tec"><img src="img/tec/javascript.svg" alt="" width="32" height="32" loading="lazy"><span>JavaScript</span></li>
+                                <li class="tec"><img src="img/tec/typescript.svg" alt="" width="32" height="32" loading="lazy"><span>TypeScript</span></li>
+                                <li class="tec"><img src="img/tec/python.svg" alt="" width="32" height="32" loading="lazy"><span>Python</span></li>
+                                <li class="tec"><img src="img/tec/csharp.svg" alt="" width="32" height="32" loading="lazy"><span>C#</span></li>
+                                <li class="tec"><img src="img/tec/java.svg" alt="" width="32" height="32" loading="lazy"><span>Java</span></li>
+                                <li class="tec"><img src="img/tec/cplusplus.svg" alt="" width="32" height="32" loading="lazy"><span>C++</span></li>
+                                <li class="tec"><img src="img/tec/html5.svg" alt="" width="32" height="32" loading="lazy"><span>HTML5</span></li>
+                                <li class="tec"><img src="img/tec/css3.svg" alt="" width="32" height="32" loading="lazy"><span>CSS3</span></li>
+                            </ul>
+                        </div>
+                        <div class="stack__grupo" data-grupo="backend">
+                            <h4>Backend</h4>
+                            <ul>
+                                <li class="tec"><img src="img/tec/laravel.svg" alt="" width="32" height="32" loading="lazy"><span>Laravel</span></li>
+                                <li class="tec"><img src="img/tec/livewire.svg" alt="" width="32" height="32" loading="lazy"><span>Livewire</span></li>
+                                <li class="tec"><img src="img/tec/inertia.svg" alt="" width="32" height="32" loading="lazy"><span>Inertia</span></li>
+                                <li class="tec"><img src="img/tec/nestjs.svg" alt="" width="32" height="32" loading="lazy"><span>NestJS</span></li>
+                                <li class="tec"><img src="img/tec/nodejs.svg" alt="" width="32" height="32" loading="lazy"><span>Node.js</span></li>
+                                <li class="tec"><img src="img/tec/codeigniter.svg" alt="" width="32" height="32" loading="lazy"><span>CodeIgniter</span></li>
+                                <li class="tec"><img src="img/tec/dotnet.svg" alt="" width="32" height="32" loading="lazy"><span>.NET</span></li>
+                                <li class="tec"><img src="img/tec/swagger.svg" alt="" width="32" height="32" loading="lazy"><span>Swagger</span></li>
+                            </ul>
+                        </div>
+                        <div class="stack__grupo" data-grupo="frontend">
+                            <h4>Frontend</h4>
+                            <ul>
+                                <li class="tec"><img src="img/tec/vue.svg" alt="" width="32" height="32" loading="lazy"><span>Vue</span></li>
+                                <li class="tec"><img src="img/tec/alpine.svg" alt="" width="32" height="32" loading="lazy"><span>Alpine.js</span></li>
+                                <li class="tec"><img src="img/tec/tailwind.svg" alt="" width="32" height="32" loading="lazy"><span>Tailwind</span></li>
+                                <li class="tec"><img src="img/tec/bootstrap.svg" alt="" width="32" height="32" loading="lazy"><span>Bootstrap</span></li>
+                                <li class="tec"><img src="img/tec/jquery.svg" alt="" width="32" height="32" loading="lazy"><span>jQuery</span></li>
+                                <li class="tec"><img src="img/tec/vite.svg" alt="" width="32" height="32" loading="lazy"><span>Vite</span></li>
+                                <li class="tec"><img src="img/tec/leaflet.svg" alt="" width="32" height="32" loading="lazy"><span>Leaflet</span></li>
+                                <li class="tec"><img src="img/tec/chartdotjs.svg" alt="" width="32" height="32" loading="lazy"><span>Chart.js</span></li>
+                            </ul>
+                        </div>
+                        <div class="stack__grupo" data-grupo="datos">
+                            <h4>Bases de datos</h4>
+                            <ul>
+                                <li class="tec"><img src="img/tec/sqlserver.svg" alt="" width="32" height="32" loading="lazy"><span>SQL Server</span></li>
+                                <li class="tec"><img src="img/tec/postgresql.svg" alt="" width="32" height="32" loading="lazy"><span>PostgreSQL</span></li>
+                                <li class="tec"><img src="img/tec/mongodb.svg" alt="" width="32" height="32" loading="lazy"><span>MongoDB</span></li>
+                                <li class="tec"><img src="img/tec/redis.svg" alt="" width="32" height="32" loading="lazy"><span>Redis</span></li>
+                                <li class="tec"><img src="img/tec/sqlite.svg" alt="" width="32" height="32" loading="lazy"><span>SQLite</span></li>
+                                <li class="tec"><img src="img/tec/typeorm.svg" alt="" width="32" height="32" loading="lazy"><span>TypeORM</span></li>
+                            </ul>
+                        </div>
+                        <div class="stack__grupo" data-grupo="infra">
+                            <h4>Infraestructura</h4>
+                            <ul>
+                                <li class="tec"><img src="img/tec/docker.svg" alt="" width="32" height="32" loading="lazy"><span>Docker</span></li>
+                                <li class="tec"><img src="img/tec/linux.svg" alt="" width="32" height="32" loading="lazy"><span>Linux</span></li>
+                                <li class="tec"><img src="img/tec/nginx.svg" alt="" width="32" height="32" loading="lazy"><span>Nginx</span></li>
+                                <li class="tec"><img src="img/tec/apache.svg" alt="" width="32" height="32" loading="lazy"><span>Apache</span></li>
+                                <li class="tec"><img src="img/tec/aws.svg" alt="" width="32" height="32" loading="lazy"><span>AWS</span></li>
+                                <li class="tec"><img src="img/tec/railway.svg" alt="" width="32" height="32" loading="lazy"><span>Railway</span></li>
+                                <li class="tec"><img src="img/tec/githubactions.svg" alt="" width="32" height="32" loading="lazy"><span>GitHub Actions</span></li>
+                                <li class="tec"><img src="img/tec/grafana.svg" alt="" width="32" height="32" loading="lazy"><span>Grafana</span></li>
+                                <li class="tec"><img src="img/tec/prometheus.svg" alt="" width="32" height="32" loading="lazy"><span>Prometheus</span></li>
+                                <li class="tec"><img src="img/tec/opentelemetry.svg" alt="" width="32" height="32" loading="lazy"><span>OpenTelemetry</span></li>
+                            </ul>
+                        </div>
+                        <div class="stack__grupo" data-grupo="herramientas">
+                            <h4>Herramientas</h4>
+                            <ul>
+                                <li class="tec"><img src="img/tec/git.svg" alt="" width="32" height="32" loading="lazy"><span>Git</span></li>
+                                <li class="tec"><img src="img/tec/github.svg" alt="" width="32" height="32" loading="lazy"><span>GitHub</span></li>
+                                <li class="tec"><img src="img/tec/composer.svg" alt="" width="32" height="32" loading="lazy"><span>Composer</span></li>
+                                <li class="tec"><img src="img/tec/npm.svg" alt="" width="32" height="32" loading="lazy"><span>npm</span></li>
+                                <li class="tec"><img src="img/tec/vscode.svg" alt="" width="32" height="32" loading="lazy"><span>VS Code</span></li>
+                                <li class="tec"><img src="img/tec/powershell.svg" alt="" width="32" height="32" loading="lazy"><span>PowerShell</span></li>
+                                <li class="tec"><i class="fa-solid fa-vial" aria-hidden="true"></i><span>PHPUnit</span></li>
+                                <li class="tec"><img src="img/tec/playwright.svg" alt="" width="32" height="32" loading="lazy"><span>Playwright</span></li>
+                                <li class="tec"><img src="img/tec/eslint.svg" alt="" width="32" height="32" loading="lazy"><span>ESLint</span></li>
+                                <li class="tec"><img src="img/tec/sentry.svg" alt="" width="32" height="32" loading="lazy"><span>Sentry</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
