@@ -141,6 +141,10 @@
                         <strong data-contar="2800" data-sufijo="+">2.800+</strong>
                         <span>commits</span>
                     </div>
+                    <div class="cifra aparecer" style="--d:.3s">
+                        <strong data-contar="0" data-desde="7">0</strong>
+                        <span>deploys un viernes</span>
+                    </div>
                 </div>
 
                 <div class="fila">
@@ -176,6 +180,33 @@
                                 <span>Gym</span>
                             </div>
                         </div>
+                    </div>
+                </div>
+
+                <!-- Terminal de mentira: responde comandos -->
+                <div class="consola aparecer" id="consola">
+                    <div class="consola__barra" aria-hidden="true">
+                        <span></span><span></span><span></span><b>ivan@corrientes: ~</b>
+                    </div>
+                    <div class="consola__cuerpo" id="consolaCuerpo">
+                        <div class="consola__salida" id="consolaSalida" role="log" aria-live="polite">
+                            <p class="es-orden">whoami</p>
+                            <p>Ivan Riquelme · full stack · Corrientes, AR</p>
+                        </div>
+                        <form class="consola__linea" id="consolaForm" autocomplete="off">
+                            <label class="consola__signo" for="consolaEntrada">$</label>
+                            <input id="consolaEntrada" type="text" name="comando" placeholder="escribí help"
+                                aria-label="Escribí un comando" autocomplete="off" autocapitalize="off"
+                                spellcheck="false" maxlength="60">
+                        </form>
+                    </div>
+                    <div class="consola__atajos" id="consolaAtajos" aria-label="Comandos para probar">
+                        <button type="button" data-comando="centrar-div">centrar-div</button>
+                        <button type="button" data-comando="git log">git log</button>
+                        <button type="button" data-comando="git push --force">git push --force</button>
+                        <button type="button" data-comando="sudo rm -rf /">sudo rm -rf /</button>
+                        <button type="button" data-comando="vim">vim</button>
+                        <button type="button" data-comando="mate">mate</button>
                     </div>
                 </div>
             </div>
@@ -646,7 +677,12 @@
                     class="fa-brands fa-github" aria-hidden="true"></i></a>
         </div>
         <p>© <span id="anio">2026</span> Ivan Riquelme</p>
+        <p class="pie__nota">// ningún div salió herido al centrar esta página</p>
     </footer>
+
+    <button class="bicho" id="bicho" type="button" tabindex="-1" aria-hidden="true">
+        <i class="fa-solid fa-bug"></i>
+    </button>
 
     <button class="arriba" id="arriba" type="button" aria-label="Volver arriba">
         <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>

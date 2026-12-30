@@ -29,8 +29,7 @@
     --linea: rgba(255, 255, 255, .12);
     --apagado: rgba(255, 255, 255, .2);
     --realce: rgba(255, 255, 255, .05);
-    --fondo-inicio: linear-gradient(to top, rgba(30, 35, 38, .8), rgba(30, 35, 38, .93)), url(https://media.giphy.com/media/26tn33aiTi1jkl6H6/giphy.gif);
-    --fondo-contacto: linear-gradient(rgba(30, 24, 31, .78), rgba(30, 24, 31, .88)), url(https://media.giphy.com/media/3o7ZerdezTT72sWC1W/giphy.gif);
+    --velo-inicio: linear-gradient(to top, rgba(30, 35, 38, .6), rgba(30, 35, 38, .8));
 }
 
 [data-theme="light"] {
@@ -49,8 +48,7 @@
     --linea: rgba(65, 19, 55, .16);
     --apagado: rgba(65, 19, 55, .22);
     --realce: rgba(65, 19, 55, .05);
-    --fondo-inicio: linear-gradient(to top, rgba(189, 196, 201, .86), rgba(243, 225, 238, .92)), url(https://media.giphy.com/media/26tn33aiTi1jkl6H6/giphy.gif);
-    --fondo-contacto: linear-gradient(rgba(251, 246, 250, .84), rgba(241, 231, 239, .92)), url(https://media.giphy.com/media/3o7ZerdezTT72sWC1W/giphy.gif);
+    --velo-inicio: linear-gradient(to top, rgba(189, 196, 201, .74), rgba(243, 225, 238, .86));
 }
 
 /* 2. Base ----------------------------------------------------------------- */
@@ -170,6 +168,34 @@ button {
 
 .js .titulo:not(.es-visible)::after {
     width: 0;
+}
+
+/* Los títulos se escriben como una etiqueta: <Sobre mí /> */
+.titulo__marca {
+    display: inline-block;
+    color: var(--logo-texto);
+    font-weight: 400;
+    transition: opacity .6s var(--suave) .3s, transform .6s var(--suave) .3s;
+}
+
+.titulo__marca:first-child {
+    margin-right: .16em;
+}
+
+.titulo__marca:last-child {
+    margin-left: .3em;
+}
+
+.js .titulo:not(.es-visible) .titulo__marca {
+    opacity: 0;
+}
+
+.js .titulo:not(.es-visible) .titulo__marca:first-child {
+    transform: translateX(28px);
+}
+
+.js .titulo:not(.es-visible) .titulo__marca:last-child {
+    transform: translateX(-28px);
 }
 
 .subtitulo {
@@ -458,10 +484,33 @@ button {
     align-items: center;
     min-height: 100vh;
     padding: calc(var(--alto-cabecera) + 30px) 20px 70px;
-    background: var(--fondo-inicio);
-    background-size: cover;
-    background-position: center;
+    background: var(--fondo);
     perspective: 1100px;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+/* El GIF de código va en una capa propia: en el tema claro se invierte,
+   así pasa de editor oscuro a editor claro */
+.inicio::before,
+.inicio::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.inicio::before {
+    background: url(https://media.giphy.com/media/26tn33aiTi1jkl6H6/giphy.gif) center / cover;
+}
+
+[data-theme="light"] .inicio::before {
+    filter: invert(1) hue-rotate(180deg);
+}
+
+.inicio::after {
+    background: var(--velo-inicio);
 }
 
 .contenido-banner {
@@ -643,7 +692,7 @@ button {
 
 .cifras {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 16px;
     margin: 40px 0;
 }
@@ -735,6 +784,249 @@ button {
 .intereses i {
     font-size: 30px;
     margin-bottom: 8px;
+}
+
+/* Consola: una terminal de mentira que responde comandos */
+
+.consola {
+    --mono: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, Menlo, monospace;
+    margin-top: 48px;
+    border: 1px solid rgba(255, 255, 255, .09);
+    border-radius: 16px;
+    background: #17121a;
+    color: #ece6ee;
+    text-align: left;
+    overflow: hidden;
+}
+
+.consola__barra {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 16px;
+    background: #100c12;
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+
+.consola__barra span {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ff5f57;
+}
+
+.consola__barra span:nth-child(2) {
+    background: #febc2e;
+}
+
+.consola__barra span:nth-child(3) {
+    background: #28c840;
+}
+
+.consola__barra b {
+    margin-left: 8px;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 400;
+    color: #a79fab;
+}
+
+.consola__cuerpo {
+    height: 272px;
+    padding: 16px 20px;
+    overflow-y: auto;
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 24px;
+    cursor: text;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, .2) transparent;
+}
+
+.consola__salida p {
+    font-size: inherit;
+    text-align: left;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: #cfc8d2;
+    animation: linea .25s var(--suave) both;
+}
+
+@keyframes linea {
+    from { opacity: 0; transform: translateY(4px); }
+}
+
+.consola__salida .es-orden {
+    color: #fff;
+}
+
+.consola__salida .es-orden::before,
+.consola__signo {
+    content: '$';
+    margin-right: 8px;
+    color: #ffa502;
+    font-weight: 700;
+}
+
+.consola__salida .es-bien {
+    color: #6fdc8c;
+}
+
+.consola__salida .es-mal {
+    color: #ff8f85;
+}
+
+.consola__salida .es-tenue {
+    color: #8f8794;
+}
+
+.consola__linea {
+    display: flex;
+    align-items: center;
+}
+
+.consola__linea input {
+    flex: 1;
+    min-width: 0;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: #fff;
+    font: inherit;
+    caret-color: #ffa502;
+}
+
+.consola__linea input::placeholder {
+    color: #6f6774;
+}
+
+/* El div que cuesta centrar */
+.consola__escena {
+    position: relative;
+    height: 76px;
+    margin: 8px 0;
+    border: 1px dashed rgba(255, 255, 255, .25);
+    border-radius: 8px;
+    background: #17121a;
+    animation: linea .25s var(--suave) both;
+}
+
+.consola__escena.es-fija {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    box-shadow: 0 -16px 0 #17121a, 0 8px 0 #17121a;
+}
+
+.consola__div {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 28px;
+    border-radius: 6px;
+    background: #ffa502;
+    color: #1e181f;
+    font-size: 12px;
+    font-weight: 700;
+    transition: top .6s var(--suave), left .6s var(--suave), box-shadow .4s;
+}
+
+.consola__div.es-nada {
+    animation: temblar .4s;
+}
+
+.consola__div.es-centrado {
+    box-shadow: 0 0 18px #ffa502;
+}
+
+@keyframes temblar {
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.consola__atajos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 16px;
+    border-top: 1px solid rgba(255, 255, 255, .08);
+    background: #100c12;
+}
+
+.consola__atajos button {
+    height: 28px;
+    padding: 0 12px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 8px;
+    color: #cfc8d2;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    transition: border-color .15s, color .15s, background-color .15s;
+}
+
+.consola__atajos button:hover {
+    border-color: #ffa502;
+    background: rgba(255, 165, 2, .1);
+    color: #fff;
+}
+
+html:not(.js) .consola__linea,
+html:not(.js) .consola__atajos {
+    display: none;
+}
+
+/* El bicho que cruza la pantalla: se lo puede aplastar */
+.bicho {
+    position: fixed;
+    left: 0;
+    bottom: 6px;
+    z-index: 80;
+    display: none;
+    width: 32px;
+    height: 32px;
+    color: var(--logo-texto);
+    font-size: 18px;
+    transform: translateX(-48px);
+}
+
+.bicho.es-suelto {
+    display: grid;
+    place-items: center;
+    animation: cruzar 20s linear forwards;
+}
+
+.bicho i {
+    transform: rotate(90deg);
+    animation: patitas .3s steps(2) infinite;
+}
+
+.bicho.es-aplastado {
+    animation-play-state: paused;
+    pointer-events: none;
+}
+
+.bicho.es-aplastado i {
+    animation: aplastar .5s var(--suave) forwards;
+}
+
+@keyframes cruzar {
+    to { transform: translateX(calc(100vw + 48px)); }
+}
+
+@keyframes patitas {
+    from { transform: rotate(82deg); }
+    to { transform: rotate(98deg); }
+}
+
+@keyframes aplastar {
+    30% { transform: rotate(90deg) scale(1.5, .3); opacity: 1; }
+    to { transform: rotate(90deg) scale(1.9, .1); opacity: 0; }
 }
 
 /* Habilidades */
@@ -1226,11 +1518,60 @@ button {
 /* Contacto */
 
 .contacto {
-    padding: 80px 20px;
-    background: var(--fondo-contacto);
+    position: relative;
+    padding: 104px 20px;
+    background: var(--fondo);
+    text-align: center;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+/* Dos GIF, uno por tema: la ciudad de noche y la misma idea de día.
+   Están los dos cargados y se cruzan al cambiar el tema */
+.contacto::before,
+.contacto::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
     background-size: cover;
     background-position: center;
-    text-align: center;
+    image-rendering: pixelated;
+    transition: opacity .7s var(--suave);
+    animation: paneo 26s ease-in-out infinite alternate;
+}
+
+.contacto::before {
+    background-image: linear-gradient(rgba(30, 24, 31, .58), rgba(30, 24, 31, .42)), url(https://media.giphy.com/media/3o7ZerdezTT72sWC1W/giphy.gif);
+}
+
+.contacto::after {
+    background-image: linear-gradient(rgba(251, 246, 250, .62), rgba(241, 231, 239, .5)), url(https://media.tenor.com/KG8jAWS0srYAAAAd/jackie.gif);
+    opacity: 0;
+}
+
+[data-theme="light"] .contacto::before {
+    opacity: 0;
+}
+
+[data-theme="light"] .contacto::after {
+    opacity: 1;
+}
+
+@keyframes paneo {
+    from { transform: scale(1.06) translateX(-2%); }
+    to { transform: scale(1.06) translateX(2%); }
+}
+
+[data-theme="dark"] .contacto .titulo,
+[data-theme="dark"] .contacto .correo__texto {
+    text-shadow: 0 2px 14px rgba(0, 0, 0, .7);
+}
+
+[data-theme="light"] .contacto .titulo,
+[data-theme="light"] .contacto .correo__texto {
+    text-shadow: 0 0 14px rgba(255, 255, 255, .9);
 }
 
 .correo {
@@ -1323,6 +1664,13 @@ button {
     margin-top: 16px;
     font-size: 15px;
     opacity: .8;
+}
+
+.pie .pie__nota {
+    margin-top: 8px;
+    font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, Menlo, monospace;
+    font-size: 13px;
+    opacity: .55;
 }
 
 /* 5. Animaciones ---------------------------------------------------------- */
@@ -1469,7 +1817,12 @@ button {
     }
 
     .cifras {
+        grid-template-columns: repeat(2, 1fr);
         gap: 10px;
+    }
+
+    .consola__cuerpo {
+        font-size: 13px;
     }
 
     .cifra {
@@ -1592,5 +1945,9 @@ button {
 
     .tipeo::after {
         display: none;
+    }
+
+    .bicho {
+        display: none !important;
     }
 }
