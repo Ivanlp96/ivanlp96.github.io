@@ -141,9 +141,10 @@
                         <strong data-contar="2800" data-sufijo="+">2.800+</strong>
                         <span>commits</span>
                     </div>
-                    <div class="cifra aparecer" style="--d:.3s">
-                        <strong data-contar="0" data-desde="7">0</strong>
-                        <span>deploys un viernes</span>
+                    <div class="cifra cifra--borrado aparecer" id="cifraViernes" style="--d:.3s">
+                        <strong>0</strong>
+                        <span>deploys un viernes y merges sin mirar</span>
+                        <code class="cifra__codigo" aria-hidden="true"></code>
                     </div>
                 </div>
 
@@ -248,6 +249,7 @@
                             <li class="nivel nivel--sin-logo"><span>Dedicación</span><div class="estrellas" data-nivel="5"></div></li>
                         </ul>
                     </div>
+                    <p class="nota-codigo niveles__nota" id="notaHabilidades">// tocá una habilidad</p>
                 </div>
 
                 <h3 class="subtitulo aparecer">Herramientas que utilizo</h3>
@@ -356,6 +358,23 @@
                                 <li class="tec"><img src="img/tec/eslint.svg" alt="" width="32" height="32" loading="lazy"><span>ESLint</span></li>
                                 <li class="tec"><img src="img/tec/sentry.svg" alt="" width="32" height="32" loading="lazy"><span>Sentry</span></li>
                             </ul>
+                        </div>
+                    </div>
+
+                    <!-- Memotest con los logos: lo arma el script al tocar el botón -->
+                    <div class="memo" id="memo" hidden>
+                        <div class="memo__barra">
+                            <span id="memoMarcador">intentos: 0 · pares: 0/8</span>
+                            <button type="button" id="memoBarajar">barajar</button>
+                        </div>
+                        <div class="memo__tablero" id="memoTablero"></div>
+                    </div>
+
+                    <div class="stack__pie">
+                        <p class="nota-codigo" id="notaStack">// tocá un logo</p>
+                        <div class="stack__acciones">
+                            <button type="button" id="borrarModulos">rm -rf node_modules</button>
+                            <button type="button" id="jugarMemo">memotest</button>
                         </div>
                     </div>
                 </div>
@@ -543,11 +562,14 @@
                     </a>
                 </div>
 
+                <p class="nota-codigo curriculum__orden aparecer" id="ordenCv">$ git log --graph --all</p>
+
                 <div class="fila" data-linea>
                     <div class="col izquierda">
                         <h3 class="aparecer">Experiencia</h3>
 
-                        <div class="item izq aparecer">
+                        <div class="item izq item--vivo aparecer">
+                            <div class="commit"><button type="button" class="commit__hash" data-hash="a3f9c21" aria-label="Commit a3f9c21">a3f9c21</button><span class="commit__msj">feat: me pagan por programar</span><span class="commit__rama">HEAD -&gt; main</span></div>
                             <h4>Desarrollador Full Stack</h4>
                             <span class="casa">LX Argentina</span>
                             <span class="fecha">Dic. 2023 - Actualidad</span>
@@ -561,7 +583,8 @@
                             </div>
                         </div>
 
-                        <div class="item izq aparecer">
+                        <div class="item izq item--vivo aparecer">
+                            <div class="commit"><button type="button" class="commit__hash" data-hash="b105f00" aria-label="Commit b105f00">b105f00</button><span class="commit__msj">fix: ¿probaste apagar y prender?</span></div>
                             <h4>Técnico de PC</h4>
                             <span class="casa">Trabajo independiente</span>
                             <span class="fecha">Ene. 2017 - Actualidad</span>
@@ -575,6 +598,7 @@
                         </div>
 
                         <div class="item izq aparecer">
+                            <div class="commit"><button type="button" class="commit__hash" data-hash="c0ffee1" aria-label="Commit c0ffee1">c0ffee1</button><span class="commit__msj">refactor: ahora entiendo las promesas</span></div>
                             <h4>Curso de JavaScript</h4>
                             <span class="casa">Curso particular</span>
                             <span class="fecha">2025</span>
@@ -587,6 +611,7 @@
                         </div>
 
                         <div class="item izq aparecer">
+                            <div class="commit"><button type="button" class="commit__hash" data-hash="4e7d0c3" aria-label="Commit 4e7d0c3">4e7d0c3</button><span class="commit__msj">docs: mis primeros hola mundo</span></div>
                             <h4>Programación Front-end · Procesamiento de datos con Python</h4>
                             <span class="casa">Argentina Programa 4.0</span>
                             <div class="conectori">
@@ -598,7 +623,8 @@
                     <div class="col derecha">
                         <h3 class="aparecer">Educación</h3>
 
-                        <div class="item der aparecer">
+                        <div class="item der item--vivo aparecer">
+                            <div class="commit"><button type="button" class="commit__hash" data-hash="acade31" aria-label="Commit acade31">acade31</button><span class="commit__msj">wip: rindiendo finales</span><span class="commit__rama">WIP</span></div>
                             <h4>Licenciatura en Sistemas de Información</h4>
                             <span class="casa">Universidad Nacional del Nordeste</span>
                             <span class="fecha">En curso</span>
@@ -608,6 +634,7 @@
                         </div>
 
                         <div class="item der aparecer">
+                            <div class="commit"><button type="button" class="commit__hash" data-hash="5e11e45" aria-label="Commit 5e11e45">5e11e45</button><span class="commit__msj">feat: mi primera tienda online</span></div>
                             <h4>Desarrollo Web orientado a comercio electrónico 1 y 2</h4>
                             <span class="casa">Universidad Nacional del Nordeste</span>
                             <p>
@@ -620,6 +647,7 @@
                         </div>
 
                         <div class="item der aparecer">
+                            <div class="commit"><button type="button" class="commit__hash" data-hash="da7aba5" aria-label="Commit da7aba5">da7aba5</button><span class="commit__msj">feat: aprendí a normalizar tablas</span></div>
                             <h4>Base de Datos · Taller Python</h4>
                             <span class="casa">Universidad Nacional del Nordeste</span>
                             <p>Modelado relacional, normalización y desarrollo de bases de datos.</p>
@@ -629,6 +657,7 @@
                         </div>
 
                         <div class="item der aparecer">
+                            <div class="commit"><button type="button" class="commit__hash" data-hash="0000001" aria-label="Commit 0000001">0000001</button><span class="commit__msj">init: primer commit</span></div>
                             <h4>Bachiller con orientación en Ciencias Sociales</h4>
                             <span class="casa">Escuela Normal Dr. Juan Pujol</span>
                             <span class="fecha">2016</span>

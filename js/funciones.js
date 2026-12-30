@@ -5,6 +5,8 @@
     const menosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const punteroFino = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
+    const pausa = (ms) => new Promise((listo) => setTimeout(listo, menosMovimiento ? 0 : ms));
+
     const $ = (selector, base) => (base || document).querySelector(selector);
     const $$ = (selector, base) => Array.from((base || document).querySelectorAll(selector));
 
@@ -298,6 +300,420 @@
             });
         });
     });
+
+    /* ---------- Chistes: un comentario por cada habilidad y cada logo ---------- */
+
+    const chistes = {
+        'PHP': 'dicen que murió en 2012. Sigue pagando las cuentas',
+        'Laravel': 'php artisan make:milagro',
+        'SQL Server': "SELECT * FROM bugs WHERE culpable <> 'yo'",
+        'Livewire': 'JavaScript sin escribir JavaScript. Casi',
+        'JavaScript': '0.1 + 0.2 === 0.30000000000000004',
+        'HTML & CSS': 'centro divs. A veces a la primera',
+        'HTML5': 'no es un lenguaje de programación. Ya sé',
+        'CSS3': '!important es una forma de vida',
+        'Tailwind': 'class="flex items-center justify-center" y 30 más',
+        'Vue': 'reactivo, a diferencia de mí un lunes',
+        'IA y agentes': 'les digo por favor y gracias, por las dudas',
+        'PostgreSQL': 'el elefante nunca olvida un índice',
+        'Git': 'git commit -m "fix" x 40',
+        'Docker': 'funciona en mi contenedor',
+        'TypeScript': 'any también es un tipo. No me mires así',
+        'Python': 'un espacio de más y se rompe todo',
+        'Comunicación': 'explico el bug sin echarle la culpa a nadie',
+        'Trabajo en equipo': 'apruebo pull requests leyéndolos. Casi siempre',
+        'Resolver problemas': 'sobre todo los que creé yo el viernes',
+        'Autodidacta': 'gracias, documentación. Y Stack Overflow',
+        'Creatividad': 'data, data2, dataFinal, dataFinalAhoraSi',
+        'Dedicación': '"cinco minutos más" desde las 23:00',
+        'Agentes': 'trabajan mientras tomo mate',
+        'Orquestadores': 'un agente que reta a los otros agentes',
+        'Servidores MCP': 'le di herramientas a la IA. Qué puede salir mal',
+        'OpenAI': '"como modelo de lenguaje, no puedo..."',
+        'Gemini': 'la segunda opinión',
+        'Claude Code': 'me dice "tenés toda la razón" y después lo arregla',
+        'Codex': 'otro que opina sobre mi código',
+        'OCR': 'lee facturas mejor que yo sin anteojos',
+        'C#': 'como Java, pero con mejores modales',
+        'Java': 'AbstractSingletonProxyFactoryBean',
+        'C++': 'segmentation fault (core dumped)',
+        'Inertia': 'una SPA sin tener que armar una API',
+        'NestJS': 'decoradores arriba de decoradores',
+        'Node.js': 'node_modules pesa más que el proyecto',
+        'CodeIgniter': 'donde empezó todo',
+        '.NET': 'primero hay que elegir cuál .NET',
+        'Swagger': 'la documentación que sí se actualiza',
+        'Alpine.js': 'x-data y a otra cosa',
+        'Bootstrap': 'en 2015 todas las páginas eran iguales',
+        'jQuery': 'el $ sigue vivo en algún legacy',
+        'Vite': 'arranca antes de que suelte el Enter',
+        'Leaflet': 'mapas sin poner la tarjeta',
+        'Chart.js': 'un gráfico de torta arregla cualquier reunión',
+        'MongoDB': 'el esquema es un estado mental',
+        'Redis': 'invalidar caché: el problema difícil de siempre',
+        'SQLite': 'una base de datos en un archivo. Y anda',
+        'TypeORM': 'migraciones: rezar y ejecutar',
+        'Linux': 'sudo !! y a seguir',
+        'Nginx': '502 Bad Gateway, viejo amigo',
+        'Apache': '.htaccess: tocar con cuidado',
+        'AWS': 'la factura también escala sola',
+        'Railway': 'deploy con un push. No un viernes',
+        'GitHub Actions': 'fix ci, fix ci 2, fix ci ahora sí',
+        'Grafana': 'tableros lindos para ver cómo se cae todo',
+        'Prometheus': 'métricas de todo, hasta del mate',
+        'OpenTelemetry': 'para saber quién fue',
+        'GitHub': 'cuadraditos verdes = autoestima',
+        'Composer': 'composer update y que sea lo que Dios quiera',
+        'npm': '1.247 paquetes para centrar un div',
+        'VS Code': '40 extensiones instaladas, uso 3',
+        'PowerShell': 'Get-Paciencia -Force',
+        'PHPUnit': 'el verde es mi color favorito',
+        'Playwright': 'un robot que hace clic por mí',
+        'ESLint': '847 advertencias, 0 errores',
+        'Sentry': 'se entera del error antes que yo',
+    };
+
+    /* Escribe un texto en una línea de comentario, letra por letra */
+    function escribirNota(nota, texto) {
+        if (!nota) return;
+        clearInterval(nota.reloj);
+        nota.dataset.texto = texto;
+        if (menosMovimiento) {
+            nota.textContent = texto;
+            return;
+        }
+        let largo = 0;
+        nota.textContent = '';
+        nota.reloj = setInterval(() => {
+            largo += 2;
+            nota.textContent = texto.slice(0, largo);
+            if (largo >= texto.length) clearInterval(nota.reloj);
+        }, 16);
+    }
+
+    function comentar(nota, elemento) {
+        const nombre = ($('span', elemento) || {}).textContent || '';
+        const texto = '// ' + nombre + ': ' + (chistes[nombre] || 'sin comentarios');
+        if (nota && nota.dataset.texto !== texto) escribirNota(nota, texto);
+    }
+
+    /* ---------- Habilidades: comentario al pasar y estrellas que reaccionan ---------- */
+
+    const notaHabilidades = $('#notaHabilidades');
+
+    $$('.nivel').forEach((fila) => {
+        const grupo = $('.estrellas', fila);
+        const nivel = Number(grupo && grupo.dataset.nivel) || 0;
+
+        fila.addEventListener('pointerenter', (evento) => {
+            if (evento.pointerType === 'mouse') comentar(notaHabilidades, fila);
+        });
+
+        fila.addEventListener('click', () => {
+            comentar(notaHabilidades, fila);
+            if (!grupo) return;
+
+            if (nivel >= 5) {
+                grupo.classList.remove('es-fiesta');
+                void grupo.offsetWidth;
+                grupo.classList.add('es-fiesta');
+                return;
+            }
+
+            /* La estrella que falta intenta quedarse y se cae */
+            const estrella = grupo.children[nivel];
+            if (!estrella || estrella.classList.contains('es-intento')) return;
+            estrella.classList.replace('fa-regular', 'fa-solid');
+            estrella.classList.add('es-intento');
+            estrella.addEventListener('animationend', () => {
+                estrella.classList.remove('es-intento');
+                estrella.classList.replace('fa-solid', 'fa-regular');
+            }, { once: true });
+        });
+    });
+
+    /* ---------- Herramientas: comentario por logo, rm -rf node_modules y memotest ---------- */
+
+    const panelStack = $('.stack');
+    const notaStack = $('#notaStack');
+    const botonModulos = $('#borrarModulos');
+    const botonMemo = $('#jugarMemo');
+    const memo = $('#memo');
+    const tablero = $('#memoTablero');
+    const marcador = $('#memoMarcador');
+    const botonBarajar = $('#memoBarajar');
+
+    $$('.stack .tec').forEach((ficha) => {
+        ficha.style.setProperty('--giro', (Math.random() * 120 - 60).toFixed(0) + 'deg');
+
+        ficha.addEventListener('pointerenter', (evento) => {
+            if (evento.pointerType === 'mouse') comentar(notaStack, ficha);
+        });
+
+        ficha.addEventListener('click', () => {
+            comentar(notaStack, ficha);
+            ficha.classList.remove('es-giro');
+            void ficha.offsetWidth;
+            ficha.classList.add('es-giro');
+        });
+    });
+
+    if (panelStack && botonModulos) {
+        let vacio = false;
+        let trabajando = false;
+
+        botonModulos.addEventListener('click', async () => {
+            if (trabajando) return;
+            trabajando = true;
+
+            if (!vacio) {
+                vacio = true;
+                panelStack.classList.add('es-vacio');
+                escribirNota(notaStack, '// borrando 1.247 paquetes...');
+                await pausa(1500);
+                escribirNota(notaStack, '// listo: liberaste 4,2 GB. Ahora no anda nada');
+                botonModulos.textContent = 'npm install';
+            } else {
+                clearInterval(notaStack.reloj);
+                for (const avance of [6, 19, 37, 58, 74, 93, 100]) {
+                    const llenos = Math.round(avance / 10);
+                    notaStack.dataset.texto = '';
+                    notaStack.textContent = '// npm install ' + '█'.repeat(llenos) + '░'.repeat(10 - llenos) + ' ' + avance + '%';
+                    await pausa(240);
+                }
+                vacio = false;
+                panelStack.classList.remove('es-vacio');
+                await pausa(500);
+                escribirNota(notaStack, '// 1.247 paquetes, 38 vulnerabilidades (ni idea cuáles)');
+                botonModulos.textContent = 'rm -rf node_modules';
+            }
+
+            trabajando = false;
+        });
+    }
+
+    if (panelStack && memo && tablero && botonMemo) {
+        const PARES = 8;
+        let abiertas = [];
+        let intentos = 0;
+        let pares = 0;
+        let bloqueado = false;
+
+        function barajar(lista) {
+            const copia = lista.slice();
+            for (let i = copia.length - 1; i > 0; i -= 1) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copia[i], copia[j]] = [copia[j], copia[i]];
+            }
+            return copia;
+        }
+
+        function mostrarMarcador() {
+            if (marcador) marcador.textContent = 'intentos: ' + intentos + ' · pares: ' + pares + '/' + PARES;
+        }
+
+        function ganar() {
+            let remate = 'yo tampoco me acuerdo dónde dejé ese archivo';
+            if (intentos <= 11) remate = 'memoria de elefante, como PostgreSQL';
+            else if (intentos <= 18) remate = 'mejor que yo con las contraseñas';
+            escribirNota(notaStack, '// ganaste en ' + intentos + ' intentos: ' + remate);
+        }
+
+        function voltear(carta, nombre) {
+            if (bloqueado || carta.classList.contains('es-abierta') || carta.classList.contains('es-par')) return;
+            carta.classList.add('es-abierta');
+            carta.setAttribute('aria-label', nombre);
+            abiertas.push(carta);
+            if (abiertas.length < 2) return;
+
+            const [una, otra] = abiertas;
+            abiertas = [];
+            intentos += 1;
+
+            if (una.dataset.par === otra.dataset.par) {
+                pares += 1;
+                setTimeout(() => {
+                    una.classList.add('es-par');
+                    otra.classList.add('es-par');
+                }, menosMovimiento ? 0 : 380);
+                if (pares === PARES) ganar();
+            } else {
+                bloqueado = true;
+                setTimeout(() => {
+                    una.classList.add('es-error');
+                    otra.classList.add('es-error');
+                }, menosMovimiento ? 0 : 420);
+                setTimeout(() => {
+                    [una, otra].forEach((carta2) => {
+                        carta2.classList.remove('es-abierta', 'es-error');
+                        carta2.setAttribute('aria-label', 'Carta tapada');
+                    });
+                    bloqueado = false;
+                }, menosMovimiento ? 300 : 1050);
+            }
+            mostrarMarcador();
+        }
+
+        function repartir() {
+            const logos = barajar($$('.stack .tec img').map((imagen) => ({
+                src: imagen.getAttribute('src'),
+                nombre: (imagen.nextElementSibling || {}).textContent || '',
+            }))).slice(0, PARES);
+
+            abiertas = [];
+            intentos = 0;
+            pares = 0;
+            bloqueado = false;
+            tablero.textContent = '';
+
+            barajar(logos.concat(logos)).forEach((logo, lugar) => {
+                const carta = document.createElement('button');
+                const dorso = document.createElement('span');
+                const frente = document.createElement('span');
+                const imagen = document.createElement('img');
+
+                carta.type = 'button';
+                carta.className = 'memo__carta';
+                carta.dataset.par = logo.src;
+                carta.style.setProperty('--k', lugar);
+                carta.setAttribute('aria-label', 'Carta tapada');
+                dorso.className = 'memo__cara memo__cara--dorso';
+                dorso.textContent = '{ }';
+                frente.className = 'memo__cara memo__cara--frente';
+                imagen.src = logo.src;
+                imagen.alt = '';
+                frente.appendChild(imagen);
+                carta.append(dorso, frente);
+                carta.addEventListener('click', () => voltear(carta, logo.nombre));
+                tablero.appendChild(carta);
+            });
+
+            tablero.classList.remove('es-reparto');
+            void tablero.offsetWidth;
+            tablero.classList.add('es-reparto');
+            setTimeout(() => tablero.classList.remove('es-reparto'), 1200);
+            mostrarMarcador();
+            escribirNota(notaStack, '// encontrá los ' + PARES + ' pares');
+        }
+
+        botonMemo.addEventListener('click', () => {
+            const jugando = panelStack.classList.toggle('es-jugando');
+            memo.hidden = !jugando;
+            botonMemo.textContent = jugando ? 'volver a los logos' : 'memotest';
+            if (jugando) {
+                repartir();
+                panelStack.scrollIntoView({ behavior: menosMovimiento ? 'auto' : 'smooth', block: 'nearest' });
+            } else {
+                escribirNota(notaStack, '// tocá un logo');
+            }
+        });
+
+        if (botonBarajar) botonBarajar.addEventListener('click', repartir);
+    }
+
+    /* ---------- Cifra que sube y se borra con una consulta ---------- */
+
+    const tarjetaViernes = $('#cifraViernes');
+
+    if (tarjetaViernes) {
+        const numero = $('strong', tarjetaViernes);
+        const codigo = $('code', tarjetaViernes);
+        const TOPE = 348;
+        const CONSULTA = 'DELETE FROM malas_ideas;';
+        let corriendo = false;
+
+        function mover(desde, hasta, duracion) {
+            return new Promise((listo) => {
+                const inicio = performance.now();
+                function paso(ahora) {
+                    const t = Math.min((ahora - inicio) / duracion, 1);
+                    const suavizado = 1 - Math.pow(1 - t, 3);
+                    numero.textContent = formato.format(Math.round(desde + (hasta - desde) * suavizado));
+                    if (t < 1) requestAnimationFrame(paso); else listo();
+                }
+                requestAnimationFrame(paso);
+            });
+        }
+
+        async function borrarViernes() {
+            if (corriendo) return;
+            corriendo = true;
+            codigo.textContent = '';
+            codigo.classList.remove('es-ok');
+
+            if (!menosMovimiento) {
+                await mover(0, TOPE, 1600);
+                await pausa(600);
+                for (const letra of CONSULTA) {
+                    codigo.textContent += letra;
+                    await pausa(45);
+                }
+                await pausa(400);
+                tarjetaViernes.classList.add('es-borrando');
+                await mover(TOPE, 0, 800);
+                tarjetaViernes.classList.remove('es-borrando');
+            }
+
+            numero.textContent = '0';
+            codigo.textContent = '(' + TOPE + ' filas afectadas)';
+            codigo.classList.add('es-ok');
+            corriendo = false;
+        }
+
+        if ('IntersectionObserver' in window) {
+            const observadorViernes = new IntersectionObserver((entradas) => {
+                if (!entradas[0].isIntersecting) return;
+                observadorViernes.disconnect();
+                borrarViernes();
+            }, { threshold: 0.6 });
+            observadorViernes.observe(tarjetaViernes);
+        } else {
+            borrarViernes();
+        }
+
+        /* Un clic en la tarjeta repite la escena */
+        tarjetaViernes.addEventListener('click', borrarViernes);
+    }
+
+    /* ---------- Currículum como git log: hashes que se descifran al aparecer ---------- */
+
+    const ordenCv = $('#ordenCv');
+    const hashes = $$('.commit__hash');
+
+    function descifrar(boton) {
+        const final = boton.dataset.hash;
+        if (menosMovimiento) return;
+        let vueltas = 0;
+        clearInterval(boton.reloj);
+        boton.reloj = setInterval(() => {
+            vueltas += 1;
+            const fijos = Math.floor(vueltas / 2);
+            let texto = final.slice(0, fijos);
+            while (texto.length < final.length) texto += '0123456789abcdef'[Math.floor(Math.random() * 16)];
+            boton.textContent = texto;
+            if (fijos >= final.length) clearInterval(boton.reloj);
+        }, 45);
+    }
+
+    hashes.forEach((boton) => {
+        boton.addEventListener('click', () => {
+            descifrar(boton);
+            avisar('git checkout ' + boton.dataset.hash + ' · no se puede volver al pasado. Ya probé');
+        });
+    });
+
+    if ('IntersectionObserver' in window) {
+        const observadorCv = new IntersectionObserver((entradas) => {
+            entradas.forEach((entrada) => {
+                if (!entrada.isIntersecting) return;
+                observadorCv.unobserve(entrada.target);
+                if (entrada.target === ordenCv) escribirNota(ordenCv, ordenCv.textContent);
+                else descifrar(entrada.target);
+            });
+        }, { threshold: 0.6 });
+        if (ordenCv) observadorCv.observe(ordenCv);
+        hashes.forEach((boton) => observadorCv.observe(boton));
+    }
 
     /* ---------- Filtro de proyectos ---------- */
 
